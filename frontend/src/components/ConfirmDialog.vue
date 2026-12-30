@@ -1,5 +1,6 @@
 <script setup>
 import { watch } from 'vue'
+import { AnimatePresence, motion } from 'motion-v'
 import { AlertTriangle } from 'lucide-vue-next'
 
 const props = defineProps({
@@ -12,6 +13,16 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['confirm', 'cancel'])
+
+const overlayVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1 },
+}
+
+const panelVariants = {
+  hidden: { opacity: 0, y: 24, scale: 0.94 },
+  visible: { opacity: 1, y: 0, scale: 1 },
+}
 
 const onKeydown = (event) => {
   if (event.key === 'Escape' && props.open && !props.loading) emit('cancel')
@@ -33,15 +44,25 @@ watch(
 
 <template>
   <Teleport to="body">
-    <Transition name="modal">
-      <div
+    <AnimatePresence>
+      <motion.div
         v-if="open"
+        key="confirm-dialog"
         class="fixed inset-0 z-[60] flex items-center justify-center p-4"
         role="alertdialog"
         aria-modal="true"
+        :variants="overlayVariants"
+        initial="hidden"
+        animate="visible"
+        exit="hidden"
+        :transition="{ duration: 0.22 }"
       >
         <div class="absolute inset-0 bg-black/70 backdrop-blur-md" @click="!loading && emit('cancel')" />
-        <div class="modal-panel card relative z-10 w-full max-w-md bg-ink-900/95 p-6 shadow-2xl">
+        <motion.div
+          class="modal-panel card relative z-10 w-full max-w-md bg-ink-900/95 p-6 shadow-2xl"
+          :variants="panelVariants"
+          :transition="{ type: 'spring', stiffness: 340, damping: 24 }"
+        >
           <div class="flex items-start gap-4">
             <span
               class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-red-500/25 bg-red-500/10 text-red-400"
@@ -66,8 +87,8 @@ watch(
               {{ loading ? 'Memproses...' : confirmLabel }}
             </button>
           </div>
-        </div>
-      </div>
-    </Transition>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
   </Teleport>
 </template>

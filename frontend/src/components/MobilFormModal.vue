@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
+import { AnimatePresence, motion } from 'motion-v'
 import { ChevronDown, Save, X } from 'lucide-vue-next'
 import { useMobilStore } from '../stores/mobil'
 import { useToastStore } from '../stores/toast'
@@ -10,6 +11,16 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['close', 'saved'])
+
+const overlayVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1 },
+}
+
+const panelVariants = {
+  hidden: { opacity: 0, y: 30, scale: 0.96 },
+  visible: { opacity: 1, y: 0, scale: 1 },
+}
 
 const store = useMobilStore()
 const toast = useToastStore()
@@ -198,18 +209,26 @@ const fieldClass = (key) =>
 
 <template>
   <Teleport to="body">
-    <Transition name="modal">
-      <div
+    <AnimatePresence>
+      <motion.div
         v-if="open"
+        key="form-modal"
         class="fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-6"
         role="dialog"
         aria-modal="true"
         :aria-label="isEdit ? 'Edit mobil' : 'Tambah mobil'"
+        :variants="overlayVariants"
+        initial="hidden"
+        animate="visible"
+        exit="hidden"
+        :transition="{ duration: 0.25 }"
       >
         <div class="absolute inset-0 bg-black/75 backdrop-blur-md" @click="!saving && emit('close')" />
 
-        <div
+        <motion.div
           class="modal-panel relative z-10 flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink-900/95 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)]"
+          :variants="panelVariants"
+          :transition="{ type: 'spring', stiffness: 280, damping: 26 }"
         >
           <div
             class="flex items-center justify-between gap-4 border-b border-white/[0.07] bg-ink-900/95 px-6 py-4"
@@ -484,8 +503,8 @@ const fieldClass = (key) =>
               {{ saving ? 'Menyimpan...' : isEdit ? 'Simpan Perubahan' : 'Tambah Mobil' }}
             </button>
           </div>
-        </div>
-      </div>
-    </Transition>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
   </Teleport>
 </template>

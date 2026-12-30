@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { AnimatePresence, motion } from 'motion-v'
 import {
   CalendarDays,
   Cog,
@@ -19,6 +20,16 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['close'])
+
+const overlayVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1 },
+}
+
+const panelVariants = {
+  hidden: { opacity: 0, y: 32, scale: 0.96 },
+  visible: { opacity: 1, y: 0, scale: 1 },
+}
 
 const imgError = ref(false)
 const showImage = computed(() => Boolean(props.mobil?.foto) && !imgError.value)
@@ -75,18 +86,26 @@ const specs = computed(() => {
 
 <template>
   <Teleport to="body">
-    <Transition name="modal">
-      <div
+    <AnimatePresence>
+      <motion.div
         v-if="mobil"
+        key="detail-modal"
         class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
         role="dialog"
         aria-modal="true"
         :aria-label="`Detail ${mobil.nama}`"
+        :variants="overlayVariants"
+        initial="hidden"
+        animate="visible"
+        exit="hidden"
+        :transition="{ duration: 0.25 }"
       >
         <div class="absolute inset-0 bg-black/75 backdrop-blur-md" @click="emit('close')" />
 
-        <div
+        <motion.div
           class="modal-panel relative z-10 grid max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-2xl border border-white/10 bg-ink-900/95 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] md:grid-cols-[1.05fr_1fr] md:overflow-hidden"
+          :variants="panelVariants"
+          :transition="{ type: 'spring', stiffness: 300, damping: 28 }"
         >
           <button
             type="button"
@@ -127,9 +146,7 @@ const specs = computed(() => {
             </div>
           </div>
 
-          <div
-            class="flex flex-col p-6 sm:p-8 md:max-h-[92vh] md:overflow-y-auto"
-          >
+          <div class="flex flex-col p-6 sm:p-8 md:max-h-[92vh] md:overflow-y-auto">
             <span class="eyebrow w-fit">{{ mobil.brand }}</span>
             <h2 class="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
               {{ mobil.nama }}
@@ -172,10 +189,13 @@ const specs = computed(() => {
             <div class="mt-6">
               <h3 class="font-display text-sm font-semibold text-white">Spesifikasi</h3>
               <div class="mt-3 grid grid-cols-2 gap-2.5">
-                <div
-                  v-for="spec in specs"
+                <motion.div
+                  v-for="(spec, index) in specs"
                   :key="spec.label"
                   class="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5"
+                  :initial="{ opacity: 0, y: 14 }"
+                  :animate="{ opacity: 1, y: 0 }"
+                  :transition="{ duration: 0.35, delay: 0.08 + index * 0.05, ease: [0.16, 1, 0.3, 1] }"
                 >
                   <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider text-zinc-500">
                     <component :is="spec.icon" :size="13" class="text-crimson-400" />
@@ -184,7 +204,7 @@ const specs = computed(() => {
                   <p class="mt-1.5 truncate text-sm font-semibold text-zinc-100">
                     {{ spec.value }}
                   </p>
-                </div>
+                </motion.div>
               </div>
             </div>
 
@@ -198,8 +218,8 @@ const specs = computed(() => {
               </button>
             </div>
           </div>
-        </div>
-      </div>
-    </Transition>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
   </Teleport>
 </template>
