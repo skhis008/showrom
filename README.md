@@ -3,14 +3,15 @@
 Monorepo aplikasi showroom mobil **AutoPrime Showroom**:
 
 - **Backend:** Laravel 12 REST API (`/api/mobil`)
-- **Frontend:** Vue 3 + Vite + Tailwind CSS v4 + Vue Router + Pinia + Axios
+- **Frontend:** Vue 3 + TypeScript + Vite + Tailwind CSS v4 + Vue Router + Pinia + Axios + Motion for Vue
 
 ## Fitur
 
 - **Katalog publik** — hero dengan unit unggulan, pencarian, statistik, strip brand, filter brand/status/transmisi/bahan bakar, sorting, grid kartu responsif, modal detail, pagination.
 - **Dashboard admin** — statistik unit, tabel data, tambah/edit/hapus unit dengan validasi dan konfirmasi, toast notification.
-- **Konten pendukung** — keunggulan layanan, testimoni pelanggan, banner CTA.
-- **Desain** — dark premium dengan aksen crimson, animasi reveal & transisi halus, responsif mobile-first, bahasa Indonesia.
+- **Konten pendukung** — keunggulan layanan, testimoni pelanggan, FAQ interaktif, banner CTA.
+- **Animasi** — Motion for Vue (Framer Motion) untuk hero sinematik, parallax tilt, transisi halaman, modal, dan animasi scroll; seluruh logika bertipe TypeScript strict (`vue-tsc`).
+- **Desain** — dark premium dengan aksen crimson terinspirasi showroom sinematik, tipografi display besar, marquee brand, responsif mobile-first, bahasa Indonesia.
 
 ## Menjalankan dengan Docker (paling mudah)
 
@@ -53,11 +54,12 @@ npm run dev
 
 Default API: `http://localhost:8000/api` (atur lewat `VITE_API_BASE_URL` di `frontend/.env`).
 
-## Build produksi frontend
+### Pemeriksaan tipe & build produksi
 
 ```bash
 cd frontend
-npm run build
+npm run typecheck   # vue-tsc --noEmit
+npm run build       # typecheck + vite build
 ```
 
 ## Struktur
@@ -69,18 +71,35 @@ npm run build
 │   ├── database/
 │   ├── Dockerfile
 │   └── ...
-├── frontend/             # Aplikasi Vue 3
+├── frontend/             # Aplikasi Vue 3 + TypeScript
 │   ├── src/
 │   ├── public/
 │   ├── Dockerfile
 │   ├── nginx.conf
-│   ├── vite.config.js
+│   ├── tsconfig.json
+│   ├── vite.config.ts
 │   └── ...
 ├── docker-compose.yml
 └── .gitignore
 ```
 
-## Kredit
+## Kontributor
 
-- **Backend & API:** Naila Wika Nur A'ilah — [@wikanurailahnaila](https://github.com/wikanurailahnaila)
-- **Frontend & integrasi:** [@skhis008](https://github.com/skhis008)
+<table>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://github.com/wikanurailahnaila">
+        <img src="https://github.com/wikanurailahnaila.png?size=120" width="96" alt="Naila Wika Nur A'ilah" /><br />
+        <b>Naila Wika Nur A'ilah</b>
+      </a><br />
+      Backend &amp; API
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/skhis008">
+        <img src="https://github.com/skhis008.png?size=120" width="96" alt="skhis008" /><br />
+        <b>skhis008</b>
+      </a><br />
+      Frontend &amp; integrasi
+    </td>
+  </tr>
+</table>

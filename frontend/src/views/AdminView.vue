@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { computed, ref } from 'vue'
 import { motion } from 'motion-v'
 import {
@@ -17,6 +17,7 @@ import {
 } from 'lucide-vue-next'
 import { useMobilStore } from '../stores/mobil'
 import { useToastStore } from '../stores/toast'
+import type { Mobil } from '../types/mobil'
 import { formatCompactRupiah, formatKm, formatRupiah } from '../utils/format'
 import StatCard from '../components/StatCard.vue'
 import StatusBadge from '../components/StatusBadge.vue'
@@ -31,14 +32,14 @@ const toast = useToastStore()
 store.fetchMobils()
 
 const formOpen = ref(false)
-const editing = ref(null)
+const editing = ref<Mobil | null>(null)
 const confirmOpen = ref(false)
-const deleteTarget = ref(null)
+const deleteTarget = ref<Mobil | null>(null)
 const deleting = ref(false)
-const tableEl = ref(null)
-const failedImages = ref({})
+const tableEl = ref<HTMLElement | null>(null)
+const failedImages = ref<Record<number, boolean>>({})
 
-const markImageFailed = (id) => {
+const markImageFailed = (id: number): void => {
   failedImages.value = { ...failedImages.value, [id]: true }
 }
 
@@ -47,7 +48,7 @@ const openCreate = () => {
   formOpen.value = true
 }
 
-const openEdit = (mobil) => {
+const openEdit = (mobil: Mobil): void => {
   editing.value = mobil
   formOpen.value = true
 }
@@ -57,7 +58,7 @@ const closeForm = () => {
   editing.value = null
 }
 
-const askDelete = (mobil) => {
+const askDelete = (mobil: Mobil): void => {
   deleteTarget.value = mobil
   confirmOpen.value = true
 }
@@ -78,7 +79,7 @@ const confirmDelete = async () => {
     confirmOpen.value = false
     deleteTarget.value = null
   } catch (err) {
-    toast.error(err.message || 'Gagal menghapus data mobil.')
+    toast.error(err instanceof Error ? err.message : 'Gagal menghapus data mobil.')
   } finally {
     deleting.value = false
   }
@@ -102,7 +103,15 @@ const adminEmptyActionLabel = computed(() =>
   hasAdminFilter.value ? 'Reset Pencarian' : 'Tambah Mobil',
 )
 
-const resetAdminFilters = () => {
+const onAdminSearchInput = (event: Event): void => {
+  store.setAdminSearch((event.target as HTMLInputElement).value)
+}
+
+const onAdminStatusChange = (event: Event): void => {
+  store.setAdminStatus((event.target as HTMLSelectElement).value)
+}
+
+const resetAdminFilters = (): void => {
   store.setAdminSearch('')
   store.setAdminStatus('')
 }
@@ -112,7 +121,7 @@ const adminEmptyAction = () => {
   else openCreate()
 }
 
-const onAdminPageChange = (page) => {
+const onAdminPageChange = (page: number): void => {
   store.setAdminPage(page)
   tableEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
@@ -247,7 +256,7 @@ const onAdminPageChange = (page) => {
             placeholder="Cari nama, brand, plat..."
             aria-label="Cari mobil di tabel admin"
             :value="store.adminSearch"
-            @input="store.setAdminSearch($event.target.value)"
+            @input="onAdminSearchInput"
           />
           <button
             v-if="store.adminSearch"
@@ -266,7 +275,7 @@ const onAdminPageChange = (page) => {
               class="select-field py-2.5 text-sm"
               aria-label="Filter status di tabel admin"
               :value="store.adminStatus"
-              @change="store.setAdminStatus($event.target.value)"
+              @change="onAdminStatusChange"
             >
               <option value="">Semua Status</option>
               <option value="tersedia">Tersedia</option>

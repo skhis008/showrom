@@ -1,3 +1,9 @@
+export function formatRupiah(value: number | string | null | undefined): string {
+  const num = Number(value)
+  if (!Number.isFinite(num)) return 'Rp 0'
+  return rupiahFormatter.format(num).replace(/\u00A0/g, ' ')
+}
+
 const rupiahFormatter = new Intl.NumberFormat('id-ID', {
   style: 'currency',
   currency: 'IDR',
@@ -6,23 +12,17 @@ const rupiahFormatter = new Intl.NumberFormat('id-ID', {
 
 const numberFormatter = new Intl.NumberFormat('id-ID')
 
-export function formatRupiah(value) {
-  const num = Number(value)
-  if (!Number.isFinite(num)) return 'Rp 0'
-  return rupiahFormatter.format(num).replace(/\u00A0/g, ' ')
-}
-
-export function formatNumber(value) {
+export function formatNumber(value: number | string | null | undefined): string {
   const num = Number(value)
   if (!Number.isFinite(num)) return '0'
   return numberFormatter.format(num)
 }
 
-export function formatKm(value) {
+export function formatKm(value: number | string | null | undefined): string {
   return `${formatNumber(value)} km`
 }
 
-export function formatCompactRupiah(value) {
+export function formatCompactRupiah(value: number | string | null | undefined): string {
   const num = Number(value)
   if (!Number.isFinite(num) || num <= 0) return 'Rp 0'
   if (num >= 1_000_000_000_000) {
@@ -40,6 +40,6 @@ export function formatCompactRupiah(value) {
   return formatRupiah(num)
 }
 
-export function formatTahun(value) {
+export function formatTahun(value: number | string | null | undefined): string {
   return value ? String(value) : '-'
 }

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { AnimatePresence, motion } from 'motion-v'
 import BackgroundDecor from './components/BackgroundDecor.vue'
 import ScrollProgress from './components/ScrollProgress.vue'

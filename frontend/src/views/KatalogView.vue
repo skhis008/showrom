@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion-v'
 import {
@@ -13,6 +13,7 @@ import {
   Star,
 } from 'lucide-vue-next'
 import { useMobilStore } from '../stores/mobil'
+import type { Mobil } from '../types/mobil'
 import BrandStrip from '../components/BrandStrip.vue'
 import FilterBar from '../components/FilterBar.vue'
 import MobilCard from '../components/MobilCard.vue'
@@ -27,8 +28,8 @@ import CtaBanner from '../components/CtaBanner.vue'
 import AnimatedNumber from '../components/AnimatedNumber.vue'
 
 const store = useMobilStore()
-const selected = ref(null)
-const collectionEl = ref(null)
+const selected = ref<Mobil | null>(null)
+const collectionEl = ref<HTMLElement | null>(null)
 
 store.fetchMobils()
 
@@ -51,7 +52,7 @@ const heroSlides = [
   },
 ]
 const heroIndex = ref(0)
-let heroTimer
+let heroTimer: ReturnType<typeof setInterval> | undefined
 
 const startHeroTimer = () => {
   clearInterval(heroTimer)
@@ -60,7 +61,7 @@ const startHeroTimer = () => {
   }, 6000)
 }
 
-const selectHero = (index) => {
+const selectHero = (index: number): void => {
   heroIndex.value = index
   startHeroTimer()
 }
@@ -82,20 +83,24 @@ const rotateY = useSpring(useTransform(tiltX, [-0.5, 0.5], [-7, 7]), {
   damping: 18,
 })
 
-const onStageMove = (event) => {
-  const rect = event.currentTarget.getBoundingClientRect()
-  tiltX.value = (event.clientX - rect.left) / rect.width - 0.5
-  tiltY.value = (event.clientY - rect.top) / rect.height - 0.5
+const onStageMove = (event: MouseEvent): void => {
+  const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
+  tiltX.set((event.clientX - rect.left) / rect.width - 0.5)
+  tiltY.set((event.clientY - rect.top) / rect.height - 0.5)
 }
 
-const onStageLeave = () => {
-  tiltX.value = 0
-  tiltY.value = 0
+const onStageLeave = (): void => {
+  tiltX.set(0)
+  tiltY.set(0)
 }
 
-const ease = [0.16, 1, 0.3, 1]
+const ease: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
-const rangeStart = computed(() => {
+const onSearchInput = (event: Event): void => {
+  store.setFilter('search', (event.target as HTMLInputElement).value)
+}
+
+const rangeStart = computed<number>(() => {
   if (!store.sorted.length) return 0
   return (Math.min(store.page, store.totalPages) - 1) * store.perPage + 1
 })
@@ -108,27 +113,27 @@ const scrollToCollection = () => {
   collectionEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
-const onPageChange = (page) => {
+const onPageChange = (page: number): void => {
   store.setPage(page)
   scrollToCollection()
 }
 
-const emptyAction = () => {
+const emptyAction = (): void => {
   if (store.activeFilterCount > 0) store.resetFilters()
   else store.fetchMobils(true)
 }
 
-const emptyTitle = computed(() =>
+const emptyTitle = computed<string>(() =>
   store.activeFilterCount > 0 ? 'Tidak ada mobil yang cocok' : 'Belum ada unit mobil',
 )
 
-const emptyDescription = computed(() =>
+const emptyDescription = computed<string>(() =>
   store.activeFilterCount > 0
     ? 'Coba ubah kata kunci atau longgarkan filter pencarian agar lebih banyak unit yang tampil.'
     : 'Katalog masih kosong. Tambahkan unit baru melalui dashboard admin.',
 )
 
-const emptyActionLabel = computed(() =>
+const emptyActionLabel = computed<string>(() =>
   store.activeFilterCount > 0 ? 'Reset Filter' : 'Muat Ulang',
 )
 </script>
@@ -202,7 +207,7 @@ const emptyActionLabel = computed(() =>
                 placeholder="Cari Avanza, Innova, Honda..."
                 aria-label="Cari mobil di katalog"
                 :value="store.filters.search"
-                @input="store.setFilter('search', $event.target.value)"
+                @input="onSearchInput"
               />
               <motion.button
                 type="submit"

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
 
@@ -7,14 +7,14 @@ const props = defineProps({
   totalPages: { type: Number, required: true },
 })
 
-const emit = defineEmits(['update:page'])
+const emit = defineEmits<{ (e: 'update:page', page: number): void }>()
 
-const items = computed(() => {
+const items = computed<(number | string)[]>(() => {
   const total = props.totalPages
   const current = props.page
   if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
 
-  const result = [1]
+  const result: (number | string)[] = [1]
   const start = Math.max(2, current - 1)
   const end = Math.min(total - 1, current + 1)
 
@@ -25,8 +25,8 @@ const items = computed(() => {
   return result
 })
 
-const go = (p) => {
-  if (p < 1 || p > props.totalPages || p === props.page) return
+const go = (p: number | string): void => {
+  if (typeof p !== 'number' || p < 1 || p > props.totalPages || p === props.page) return
   emit('update:page', p)
 }
 </script>

@@ -1,8 +1,8 @@
-<script setup>
+<script setup lang="ts">
 import { motion } from 'motion-v'
 import { Quote, Star } from 'lucide-vue-next'
 
-const ease = [0.16, 1, 0.3, 1]
+const ease: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
 const testimonials = [
   {

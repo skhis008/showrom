@@ -1,10 +1,20 @@
-<script setup>
+<script setup lang="ts">
 import { ChevronDown, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-vue-next'
 import { useMobilStore } from '../stores/mobil'
+import type { SortOption } from '../types/mobil'
 
 const store = useMobilStore()
 
-const sortOptions = [
+const inputValue = (event: Event): string => (event.target as HTMLInputElement | HTMLSelectElement).value
+
+const onSearchInput = (event: Event): void => store.setFilter('search', inputValue(event))
+const onSortChange = (event: Event): void => store.setSort(inputValue(event) as SortOption)
+const onBrandChange = (event: Event): void => store.setFilter('brand', inputValue(event))
+const onStatusChange = (event: Event): void => store.setFilter('status', inputValue(event))
+const onTransmisiChange = (event: Event): void => store.setFilter('transmisi', inputValue(event))
+const onBahanBakarChange = (event: Event): void => store.setFilter('bahan_bakar', inputValue(event))
+
+const sortOptions: { value: SortOption; label: string }[] = [
   { value: 'terbaru', label: 'Terbaru' },
   { value: 'harga-asc', label: 'Harga Termurah' },
   { value: 'harga-desc', label: 'Harga Termahal' },
@@ -27,7 +37,7 @@ const sortOptions = [
           placeholder="Cari nama mobil, brand, warna, atau plat nomor..."
           aria-label="Cari mobil"
           :value="store.filters.search"
-          @input="store.setFilter('search', $event.target.value)"
+          @input="onSearchInput"
         />
         <button
           v-if="store.filters.search"
@@ -49,7 +59,7 @@ const sortOptions = [
           class="select-field pl-10"
           aria-label="Urutkan"
           :value="store.sort"
-          @change="store.setSort($event.target.value)"
+          @change="onSortChange"
         >
           <option v-for="opt in sortOptions" :key="opt.value" :value="opt.value">
             {{ opt.label }}
@@ -68,7 +78,7 @@ const sortOptions = [
           class="select-field"
           aria-label="Filter brand"
           :value="store.filters.brand"
-          @change="store.setFilter('brand', $event.target.value)"
+          @change="onBrandChange"
         >
           <option value="">Semua Brand</option>
           <option v-for="brand in store.brands" :key="brand" :value="brand">{{ brand }}</option>
@@ -84,7 +94,7 @@ const sortOptions = [
           class="select-field"
           aria-label="Filter status"
           :value="store.filters.status"
-          @change="store.setFilter('status', $event.target.value)"
+          @change="onStatusChange"
         >
           <option value="">Semua Status</option>
           <option value="tersedia">Tersedia</option>
@@ -101,7 +111,7 @@ const sortOptions = [
           class="select-field"
           aria-label="Filter transmisi"
           :value="store.filters.transmisi"
-          @change="store.setFilter('transmisi', $event.target.value)"
+          @change="onTransmisiChange"
         >
           <option value="">Semua Transmisi</option>
           <option value="Manual">Manual</option>
@@ -119,7 +129,7 @@ const sortOptions = [
           class="select-field"
           aria-label="Filter bahan bakar"
           :value="store.filters.bahan_bakar"
-          @change="store.setFilter('bahan_bakar', $event.target.value)"
+          @change="onBahanBakarChange"
         >
           <option value="">Semua Bahan Bakar</option>
           <option value="Bensin">Bensin</option>

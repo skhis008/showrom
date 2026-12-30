@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { SearchX } from 'lucide-vue-next'
 
 defineProps({

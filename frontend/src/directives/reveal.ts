@@ -1,4 +1,12 @@
-export default {
+import type { Directive } from 'vue'
+
+type RevealValue = number | { delay?: number; threshold?: number } | undefined
+
+interface RevealElement extends HTMLElement {
+  _revealObserver?: IntersectionObserver
+}
+
+const reveal: Directive<RevealElement, RevealValue> = {
   mounted(el, binding) {
     el.classList.add('reveal')
 
@@ -34,3 +42,5 @@ export default {
     el._revealObserver?.disconnect()
   },
 }
+
+export default reveal

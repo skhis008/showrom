@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import { AnimatePresence, motion } from 'motion-v'
 import { ChevronDown, HelpCircle } from 'lucide-vue-next'
@@ -28,7 +28,7 @@ const faqs = [
 
 const openIndex = ref(0)
 
-const toggle = (index) => {
+const toggle = (index: number): void => {
   openIndex.value = openIndex.value === index ? -1 : index
 }
 </script>
@@ -90,7 +90,7 @@ const toggle = (index) => {
               <ChevronDown :size="16" />
             </motion.span>
           </button>
-          <AnimatePresence initial="false">
+          <AnimatePresence :initial="false">
             <motion.div
               v-if="openIndex === index"
               :initial="{ height: 0, opacity: 0 }"

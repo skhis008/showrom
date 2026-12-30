@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { AnimatePresence, motion } from 'motion-v'
 import {
@@ -13,11 +13,10 @@ import {
   X,
 } from 'lucide-vue-next'
 import { formatKm, formatRupiah } from '../utils/format'
+import type { Mobil } from '../types/mobil'
 import StatusBadge from './StatusBadge.vue'
 
-const props = defineProps({
-  mobil: { type: Object, default: null },
-})
+const props = withDefaults(defineProps<{ mobil?: Mobil | null }>(), { mobil: null })
 
 const emit = defineEmits(['close'])
 
@@ -48,7 +47,7 @@ const waLink = computed(() => {
   )}`
 })
 
-const onKeydown = (event) => {
+const onKeydown = (event: KeyboardEvent): void => {
   if (event.key === 'Escape') emit('close')
 }
 
@@ -119,7 +118,7 @@ const specs = computed(() => {
           <div class="relative aspect-[4/3] overflow-hidden bg-ink-950 md:aspect-auto md:min-h-[580px]">
             <img
               v-if="showImage"
-              :src="mobil.foto"
+              :src="mobil.foto || undefined"
               :alt="mobil.nama"
               class="absolute inset-0 h-full w-full object-cover"
               @error="imgError = true"

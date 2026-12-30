@@ -1,15 +1,21 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
+import type { Component } from 'vue'
 import { motion } from 'motion-v'
 import AnimatedNumber from './AnimatedNumber.vue'
 
-const props = defineProps({
-  label: { type: String, required: true },
-  value: { type: [String, Number], required: true },
-  hint: { type: String, default: '' },
-  icon: { type: [Object, Function], required: true },
-  tone: { type: String, default: 'crimson' },
-})
+type ToneName = 'crimson' | 'emerald' | 'red' | 'amber' | 'sky'
+
+const props = withDefaults(
+  defineProps<{
+    label: string
+    value: string | number
+    hint?: string
+    icon: Component
+    tone?: ToneName
+  }>(),
+  { hint: '', tone: 'crimson' },
+)
 
 const tones = {
   crimson: {

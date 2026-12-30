@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ArrowLeft, Compass } from 'lucide-vue-next'
 </script>
 

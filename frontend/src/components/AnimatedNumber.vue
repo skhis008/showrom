@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 
 const props = defineProps({
@@ -7,18 +7,18 @@ const props = defineProps({
 })
 
 const displayed = ref(0)
-let frame = null
+let frame: number | null = null
 
-const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t))
+const easeOutExpo = (t: number): number => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t))
 
-const run = (from, to) => {
+const run = (from: number, to: number): void => {
   if (frame) cancelAnimationFrame(frame)
   if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     displayed.value = to
     return
   }
   const start = performance.now()
-  const tick = (now) => {
+  const tick = (now: number): void => {
     const t = Math.min(1, (now - start) / props.duration)
     displayed.value = Math.round(from + (to - from) * easeOutExpo(t))
     if (t < 1) frame = requestAnimationFrame(tick)

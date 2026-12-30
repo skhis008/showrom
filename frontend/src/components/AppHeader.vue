@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { AnimatePresence, motion } from 'motion-v'
@@ -29,7 +29,7 @@ watch(
   },
 )
 
-const linkClass = (active) =>
+const linkClass = (active: boolean): string =>
   [
     'relative inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200',
     active ? 'text-white' : 'text-zinc-400 hover:text-white',
@@ -87,7 +87,7 @@ const linkClass = (active) =>
         :while-tap="{ scale: 0.92 }"
         @click="mobileOpen = !mobileOpen"
       >
-        <AnimatePresence mode="wait" initial="false">
+        <AnimatePresence mode="wait" :initial="false">
           <motion.span
             :key="mobileOpen ? 'close' : 'open'"
             :initial="{ rotate: -90, opacity: 0 }"
@@ -102,7 +102,7 @@ const linkClass = (active) =>
       </motion.button>
     </div>
 
-    <AnimatePresence initial="false">
+    <AnimatePresence :initial="false">
       <motion.div
         v-if="mobileOpen"
         :initial="{ height: 0, opacity: 0 }"

@@ -1,4 +1,5 @@
 import axios from 'axios'
+import type { ApiError } from '../types/mobil'
 
 const http = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api',
@@ -13,10 +14,11 @@ http.interceptors.response.use(
   (response) => response,
   (error) => {
     const data = error.response?.data
-    let message = data?.message || error.message || 'Terjadi kesalahan saat menghubungi server.'
+    let message: string =
+      data?.message || error.message || 'Terjadi kesalahan saat menghubungi server.'
 
     if (data?.errors && typeof data.errors === 'object') {
-      const first = Object.values(data.errors).flat().find(Boolean)
+      const first = Object.values<string | string[]>(data.errors).flat().find(Boolean)
       if (first) message = first
     }
 
@@ -24,7 +26,7 @@ http.interceptors.response.use(
       message = 'Tidak dapat terhubung ke server API. Pastikan backend sedang berjalan.'
     }
 
-    const normalized = new Error(message)
+    const normalized = new Error(message) as ApiError
     normalized.errors = data?.errors || {}
     normalized.status = error.response?.status
     return Promise.reject(normalized)

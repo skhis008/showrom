@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { AlertTriangle, CheckCircle2, Info, X } from 'lucide-vue-next'
 import { useToastStore } from '../stores/toast'
 

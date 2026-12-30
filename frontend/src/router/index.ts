@@ -1,6 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import KatalogView from '../views/KatalogView.vue'
 
+declare module 'vue-router' {
+  interface RouteMeta {
+    title?: string
+  }
+}
+
 const router = createRouter({
   history: createWebHistory(),
   routes: [

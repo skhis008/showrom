@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { watch } from 'vue'
 import { AnimatePresence, motion } from 'motion-v'
 import { AlertTriangle } from 'lucide-vue-next'
@@ -24,7 +24,7 @@ const panelVariants = {
   visible: { opacity: 1, y: 0, scale: 1 },
 }
 
-const onKeydown = (event) => {
+const onKeydown = (event: KeyboardEvent): void => {
   if (event.key === 'Escape' && props.open && !props.loading) emit('cancel')
 }
 

@@ -1,7 +1,30 @@
 import { defineStore } from 'pinia'
 import http from '../api/http'
+import type {
+  ApiResponse,
+  Mobil,
+  MobilFilters,
+  MobilPayload,
+  MobilStats,
+  SortOption,
+} from '../types/mobil'
 
-const defaultFilters = () => ({
+interface MobilState {
+  items: Mobil[]
+  loading: boolean
+  error: string | null
+  loaded: boolean
+  filters: MobilFilters
+  sort: SortOption
+  page: number
+  perPage: number
+  adminSearch: string
+  adminStatus: string
+  adminPage: number
+  adminPerPage: number
+}
+
+const defaultFilters = (): MobilFilters => ({
   search: '',
   brand: '',
   status: '',
@@ -10,7 +33,7 @@ const defaultFilters = () => ({
 })
 
 export const useMobilStore = defineStore('mobil', {
-  state: () => ({
+  state: (): MobilState => ({
     items: [],
     loading: false,
     error: null,
@@ -28,12 +51,12 @@ export const useMobilStore = defineStore('mobil', {
   }),
 
   getters: {
-    brands: (state) =>
+    brands: (state): string[] =>
       [...new Set(state.items.map((m) => m.brand).filter(Boolean))].sort((a, b) =>
         a.localeCompare(b),
       ),
 
-    filtered: (state) => {
+    filtered: (state): Mobil[] => {
       const f = state.filters
       const q = f.search.trim().toLowerCase()
       return state.items.filter((m) => {
@@ -49,7 +72,7 @@ export const useMobilStore = defineStore('mobil', {
       })
     },
 
-    sorted() {
+    sorted(): Mobil[] {
       const list = [...this.filtered]
       switch (this.sort) {
         case 'harga-asc':
@@ -70,17 +93,17 @@ export const useMobilStore = defineStore('mobil', {
       return list
     },
 
-    totalPages() {
+    totalPages(): number {
       return Math.max(1, Math.ceil(this.sorted.length / this.perPage))
     },
 
-    paged() {
+    paged(): Mobil[] {
       const p = Math.min(this.page, this.totalPages)
       const start = (p - 1) * this.perPage
       return this.sorted.slice(start, start + this.perPage)
     },
 
-    adminFiltered: (state) => {
+    adminFiltered: (state): Mobil[] => {
       const q = state.adminSearch.trim().toLowerCase()
       return state.items.filter((m) => {
         if (state.adminStatus && m.status !== state.adminStatus) return false
@@ -89,21 +112,21 @@ export const useMobilStore = defineStore('mobil', {
       })
     },
 
-    adminSorted() {
+    adminSorted(): Mobil[] {
       return [...this.adminFiltered].sort((a, b) => b.id - a.id)
     },
 
-    adminTotalPages() {
+    adminTotalPages(): number {
       return Math.max(1, Math.ceil(this.adminSorted.length / this.adminPerPage))
     },
 
-    adminPaged() {
+    adminPaged(): Mobil[] {
       const p = Math.min(this.adminPage, this.adminTotalPages)
       const start = (p - 1) * this.adminPerPage
       return this.adminSorted.slice(start, start + this.adminPerPage)
     },
 
-    stats: (state) => {
+    stats: (state): MobilStats => {
       const total = state.items.length
       const tersedia = state.items.filter((m) => m.status === 'tersedia').length
       const sold = total - tersedia
@@ -112,42 +135,42 @@ export const useMobilStore = defineStore('mobil', {
       return { total, tersedia, sold, nilaiInventaris, brandCount }
     },
 
-    activeFilterCount: (state) =>
+    activeFilterCount: (state): number =>
       Object.values(state.filters).filter((v) => String(v).trim() !== '').length,
   },
 
   actions: {
-    async fetchMobils(force = false) {
+    async fetchMobils(force = false): Promise<void> {
       if (this.loading) return
       if (this.loaded && !force) return
       this.loading = true
       this.error = null
       try {
-        const { data } = await http.get('/mobil')
+        const { data } = await http.get<ApiResponse<Mobil[]>>('/mobil')
         this.items = Array.isArray(data?.data) ? data.data : []
         this.loaded = true
       } catch (err) {
-        this.error = err.message
+        this.error = err instanceof Error ? err.message : 'Gagal memuat data mobil.'
       } finally {
         this.loading = false
       }
     },
 
-    async createMobil(payload) {
-      const { data } = await http.post('/mobil', payload)
+    async createMobil(payload: MobilPayload): Promise<Mobil | undefined> {
+      const { data } = await http.post<ApiResponse<Mobil>>('/mobil', payload)
       const created = data?.data
       if (created) this.items = [created, ...this.items]
       return created
     },
 
-    async updateMobil(id, payload) {
-      const { data } = await http.put(`/mobil/${id}`, payload)
+    async updateMobil(id: number, payload: MobilPayload): Promise<Mobil | undefined> {
+      const { data } = await http.put<ApiResponse<Mobil>>(`/mobil/${id}`, payload)
       const updated = data?.data
       if (updated) this.items = this.items.map((m) => (m.id === id ? updated : m))
       return updated
     },
 
-    async deleteMobil(id) {
+    async deleteMobil(id: number): Promise<void> {
       await http.delete(`/mobil/${id}`)
       this.items = this.items.filter((m) => m.id !== id)
       if (this.adminPage > this.adminTotalPages) {
@@ -158,36 +181,36 @@ export const useMobilStore = defineStore('mobil', {
       }
     },
 
-    setFilter(key, value) {
+    setFilter(key: keyof MobilFilters, value: string): void {
       this.filters[key] = value
       this.page = 1
     },
 
-    resetFilters() {
+    resetFilters(): void {
       this.filters = defaultFilters()
       this.page = 1
     },
 
-    setSort(value) {
+    setSort(value: SortOption): void {
       this.sort = value
       this.page = 1
     },
 
-    setPage(page) {
+    setPage(page: number): void {
       this.page = Math.min(Math.max(1, page), this.totalPages)
     },
 
-    setAdminSearch(value) {
+    setAdminSearch(value: string): void {
       this.adminSearch = value
       this.adminPage = 1
     },
 
-    setAdminStatus(value) {
+    setAdminStatus(value: string): void {
       this.adminStatus = value
       this.adminPage = 1
     },
 
-    setAdminPage(page) {
+    setAdminPage(page: number): void {
       this.adminPage = Math.min(Math.max(1, page), this.adminTotalPages)
     },
   },

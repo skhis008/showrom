@@ -1,13 +1,14 @@
-<script setup>
+<script setup lang="ts">
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { AnimatePresence, motion } from 'motion-v'
 import { ChevronDown, Save, X } from 'lucide-vue-next'
 import { useMobilStore } from '../stores/mobil'
 import { useToastStore } from '../stores/toast'
+import type { ApiError, Mobil, MobilPayload } from '../types/mobil'
 
-const props = defineProps({
-  open: { type: Boolean, default: false },
-  mobil: { type: Object, default: null },
+const props = withDefaults(defineProps<{ open?: boolean; mobil?: Mobil | null }>(), {
+  open: false,
+  mobil: null,
 })
 
 const emit = defineEmits(['close', 'saved'])
@@ -25,7 +26,22 @@ const panelVariants = {
 const store = useMobilStore()
 const toast = useToastStore()
 
-const form = reactive({
+interface MobilFormState {
+  nama: string
+  brand: string
+  harga: string | number
+  tahun: string | number
+  transmisi: string
+  bahan_bakar: string
+  status: string
+  foto: string
+  warna: string
+  kilometer: string | number
+  plat_nomor: string
+  deskripsi: string
+}
+
+const form = reactive<MobilFormState>({
   nama: '',
   brand: '',
   harga: '',
@@ -40,7 +56,7 @@ const form = reactive({
   deskripsi: '',
 })
 
-const errors = reactive({})
+const errors = reactive<Record<string, string>>({})
 const saving = ref(false)
 const previewError = ref(false)
 
@@ -53,15 +69,15 @@ const previewUrl = computed(() => {
   return /^https?:\/\//i.test(value) ? value : ''
 })
 
-const clearErrors = () => {
+const clearErrors = (): void => {
   Object.keys(errors).forEach((key) => delete errors[key])
 }
 
-const clearError = (key) => {
+const clearError = (key: string): void => {
   if (errors[key]) delete errors[key]
 }
 
-const resetForm = () => {
+const resetForm = (): void => {
   const m = props.mobil
   form.nama = m?.nama ?? ''
   form.brand = m?.brand ?? ''
@@ -93,7 +109,7 @@ watch(
   },
 )
 
-const validate = () => {
+const validate = (): boolean => {
   clearErrors()
   const maxYear = new Date().getFullYear() + 1
 
@@ -135,7 +151,7 @@ const validate = () => {
   return Object.keys(errors).length === 0
 }
 
-const buildPayload = () => ({
+const buildPayload = (): MobilPayload => ({
   nama: form.nama.trim(),
   brand: form.brand.trim(),
   harga: Number(form.harga),
@@ -150,7 +166,7 @@ const buildPayload = () => ({
   deskripsi: form.deskripsi.trim() || null,
 })
 
-const submit = async () => {
+const submit = async (): Promise<void> => {
   if (saving.value) return
   if (!validate()) {
     toast.error('Periksa kembali isian formulir yang ditandai.')
@@ -160,7 +176,7 @@ const submit = async () => {
   saving.value = true
   try {
     const payload = buildPayload()
-    if (isEdit.value) {
+    if (isEdit.value && props.mobil) {
       await store.updateMobil(props.mobil.id, payload)
       toast.success(`Data ${payload.nama} berhasil diperbarui.`)
     } else {
@@ -170,18 +186,19 @@ const submit = async () => {
     emit('saved')
     emit('close')
   } catch (err) {
-    if (err.errors && Object.keys(err.errors).length) {
-      Object.entries(err.errors).forEach(([key, messages]) => {
-        errors[key] = Array.isArray(messages) ? messages[0] : String(messages)
+    const apiError = err as ApiError
+    if (apiError.errors && Object.keys(apiError.errors).length) {
+      Object.entries(apiError.errors).forEach(([key, messages]) => {
+        errors[key] = Array.isArray(messages) ? (messages[0] ?? '') : String(messages)
       })
     }
-    toast.error(err.message || 'Gagal menyimpan data mobil.')
+    toast.error(apiError.message || 'Gagal menyimpan data mobil.')
   } finally {
     saving.value = false
   }
 }
 
-const onKeydown = (event) => {
+const onKeydown = (event: KeyboardEvent): void => {
   if (event.key === 'Escape' && !saving.value) emit('close')
 }
 
@@ -203,7 +220,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
 })
 
-const fieldClass = (key) =>
+const fieldClass = (key: string): string =>
   errors[key] ? 'border-red-500/60 focus:border-red-500 focus:ring-red-500/10' : ''
 </script>
 

@@ -1,8 +1,8 @@
-<script setup>
+<script setup lang="ts">
 import { motion } from 'motion-v'
 import { ArrowRight, MessageCircle } from 'lucide-vue-next'
 
-const ease = [0.16, 1, 0.3, 1]
+const ease: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
 const waLink =
   'https://wa.me/6281234567890?text=' +
