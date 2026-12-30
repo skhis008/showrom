@@ -13,7 +13,7 @@ const waLink =
   <section class="py-8 sm:py-12">
     <div class="container-wide">
       <motion.div
-        class="relative overflow-hidden border border-white/10 bg-ink-900 px-6 py-16 sm:px-12 sm:py-20 lg:px-16"
+        class="section-ink relative overflow-hidden border border-white/15 bg-ink-950 px-6 py-16 shadow-[6px_6px_0_rgba(22,21,15,0.15)] sm:px-12 sm:py-20 lg:px-16"
         :initial="{ opacity: 0, y: 32 }"
         :while-in-view="{ opacity: 1, y: 0 }"
         :viewport="{ once: true, amount: 0.35 }"

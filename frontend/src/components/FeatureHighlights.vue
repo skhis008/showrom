@@ -29,7 +29,7 @@ const features = [
 </script>
 
 <template>
-  <section class="border-t border-white/10 py-20 sm:py-28">
+  <section class="section-ink border-t border-white/10 py-20 sm:py-28">
     <div class="container-wide grid gap-12 lg:grid-cols-12 lg:gap-16">
       <motion.div
         class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"

@@ -18,7 +18,7 @@ const brandCounts = computed(() => {
 </script>
 
 <template>
-  <section v-if="brandCounts.length" class="border-b border-white/10">
+  <section v-if="brandCounts.length" class="section-ink border-y border-white/10">
     <motion.div
       :initial="{ opacity: 0 }"
       :while-in-view="{ opacity: 1 }"

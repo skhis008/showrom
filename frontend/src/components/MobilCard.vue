@@ -35,7 +35,7 @@ watch(
     @keydown.enter.prevent="emit('select', mobil)"
     @keydown.space.prevent="emit('select', mobil)"
   >
-    <div class="relative aspect-[4/3] overflow-hidden border border-white/10 bg-ink-900">
+    <div class="relative aspect-[4/3] overflow-hidden border border-white/15 bg-ink-850 shadow-[4px_4px_0_rgba(22,21,15,0.12)]">
       <img
         v-if="showImage"
         :src="mobil.foto"
@@ -57,20 +57,20 @@ watch(
       </div>
 
       <span
-        class="absolute right-3 top-3 bg-ink-950/70 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-200 backdrop-blur-sm"
+        class="absolute right-3 top-3 border border-white/20 bg-ink-950/90 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-200"
       >
         {{ mobil.brand }}
       </span>
     </div>
 
     <div class="pt-4">
-      <p class="font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-500">
-        {{ mobil.brand }} — {{ mobil.tahun }}
+      <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-500">
+        No. {{ String(mobil.id).padStart(3, '0') }} · {{ mobil.brand }} · {{ mobil.tahun }}
       </p>
 
       <div class="mt-2 flex items-start justify-between gap-4">
         <h3
-          class="line-clamp-2 font-display text-xl leading-[1.15] text-white transition-colors duration-300 group-hover:text-crimson-300 sm:text-[22px]"
+          class="line-clamp-2 min-h-[2.6rem] font-display text-xl leading-[1.15] text-white transition-colors duration-300 group-hover:text-crimson-500 sm:text-[22px]"
         >
           {{ mobil.nama }}
         </h3>
@@ -80,12 +80,12 @@ watch(
         />
       </div>
 
-      <p class="mt-1 font-mono text-[11px] tracking-[0.04em] text-zinc-200">
+      <p class="mt-1.5 font-display text-lg leading-none text-crimson-600">
         {{ formatRupiah(mobil.harga) }}
       </p>
 
       <div
-        class="mt-4 grid grid-cols-2 gap-x-5 gap-y-2 border-t border-white/10 pt-3 font-mono text-[10px] uppercase tracking-[0.1em]"
+        class="mt-4 grid grid-cols-2 gap-x-5 gap-y-1.5 border-t border-dotted border-white/30 pt-3 font-mono text-[10px] uppercase tracking-[0.06em]"
       >
         <div class="flex items-center justify-between gap-2">
           <span class="text-zinc-600">Trans</span>

@@ -74,7 +74,7 @@ const testimonials = [
                 v-for="n in 5"
                 :key="n"
                 :size="11"
-                class="fill-crimson-500 text-crimson-500"
+                class="fill-amber-500 text-amber-500"
               />
             </div>
           </div>

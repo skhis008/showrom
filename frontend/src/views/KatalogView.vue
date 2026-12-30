@@ -118,196 +118,233 @@ const emptyActionLabel = computed<string>(() =>
 
 <template>
   <div>
-    <section class="relative flex min-h-[94svh] flex-col overflow-hidden border-b border-white/10">
-      <div class="absolute inset-0">
-        <AnimatePresence mode="wait">
-          <motion.img
-            :key="heroIndex"
-            :src="heroSlides[heroIndex].src"
-            :alt="`Mobil ${heroSlides[heroIndex].label} — AutoPrime Showroom`"
-            class="absolute inset-0 h-full w-full object-cover"
-            :initial="{ opacity: 0, scale: 1.06 }"
-            :animate="{ opacity: 1, scale: 1 }"
-            :exit="{ opacity: 0 }"
-            :transition="{ duration: 1.2, ease }"
-          />
-        </AnimatePresence>
-        <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/80 to-ink-950/20" />
-        <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/10 to-ink-950/70" />
-      </div>
-
-      <div class="container-wide relative z-10 flex flex-1 flex-col justify-end pb-10 pt-32 sm:pb-14 sm:pt-36">
-        <motion.div
-          class="flex items-center justify-between gap-4 border-b border-white/15 pb-4 font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-400"
-          :initial="{ opacity: 0, y: -12 }"
-          :animate="{ opacity: 1, y: 0 }"
-          :transition="{ duration: 0.6, ease }"
-        >
-          <span>AutoPrime Showroom — Est. 2012</span>
-          <span class="hidden sm:inline">Jakarta, Indonesia</span>
-        </motion.div>
-
-        <div class="mt-10 max-w-5xl sm:mt-14">
-          <motion.h1
-            class="font-display text-[clamp(2.4rem,7.4vw,6.4rem)] leading-[0.95] tracking-[-0.03em] text-white"
-            :initial="{ opacity: 0, y: 36 }"
-            :animate="{ opacity: 1, y: 0 }"
-            :transition="{ duration: 0.9, delay: 0.1, ease }"
-          >
-            Mobil impian,
-            <br />
-            <em class="italic text-crimson-400">tanpa kompromi.</em>
-          </motion.h1>
-
-          <motion.p
-            class="mt-6 max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-base"
-            :initial="{ opacity: 0, y: 24 }"
-            :animate="{ opacity: 1, y: 0 }"
-            :transition="{ duration: 0.8, delay: 0.22, ease }"
-          >
-            Koleksi mobil terkurasi dari merek terpercaya. Harga transparan, unit terinspeksi
-            150 titik, dan proses kepemilikan yang tenang dari awal hingga serah terima.
-          </motion.p>
-
-          <motion.form
-            class="mt-8 flex max-w-md items-center gap-4 border-b border-white/30 pb-1 transition-colors focus-within:border-crimson-400"
-            role="search"
-            :initial="{ opacity: 0, y: 20 }"
-            :animate="{ opacity: 1, y: 0 }"
-            :transition="{ duration: 0.8, delay: 0.32, ease }"
-            @submit.prevent="scrollToCollection"
-          >
-            <Search :size="17" class="shrink-0 text-zinc-400" />
-            <input
-              type="search"
-              class="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none"
-              placeholder="Cari Avanza, Innova, Honda…"
-              aria-label="Cari mobil di katalog"
-              :value="store.filters.search"
-              @input="onSearchInput"
-            />
-            <button
-              type="submit"
-              class="shrink-0 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-white transition-colors hover:text-crimson-400"
+    <section class="relative overflow-hidden border-b border-white/10 pb-14 pt-28 sm:pb-20 sm:pt-36">
+      <div class="container-wide">
+        <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div class="flex flex-col lg:col-span-7">
+            <motion.div
+              class="flex items-center justify-between gap-4 border-b border-white/15 pb-4 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500"
+              :initial="{ opacity: 0, y: -12 }"
+              :animate="{ opacity: 1, y: 0 }"
+              :transition="{ duration: 0.6, ease }"
             >
-              Cari
-            </button>
-          </motion.form>
+              <span>Katalog Edisi 2026 — Vol. 01</span>
+              <span class="hidden sm:inline">Jakarta, Indonesia</span>
+            </motion.div>
+
+            <motion.h1
+              class="mt-10 font-display text-[clamp(2.5rem,6.2vw,5.4rem)] leading-[0.95] text-white"
+              :initial="{ opacity: 0, y: 36 }"
+              :animate="{ opacity: 1, y: 0 }"
+              :transition="{ duration: 0.9, delay: 0.1, ease }"
+            >
+              Mobil impian,
+              <br />
+              <em class="italic text-crimson-500">tanpa kompromi.</em>
+            </motion.h1>
+
+            <motion.p
+              class="mt-6 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base"
+              :initial="{ opacity: 0, y: 24 }"
+              :animate="{ opacity: 1, y: 0 }"
+              :transition="{ duration: 0.8, delay: 0.22, ease }"
+            >
+              Koleksi mobil terkurasi dari merek terpercaya. Harga transparan, unit terinspeksi
+              150 titik, dan proses kepemilikan yang tenang dari awal hingga serah terima.
+            </motion.p>
+
+            <motion.form
+              class="mt-8 flex max-w-lg items-center gap-3 border border-white/25 bg-ink-900 px-4 py-2.5 shadow-[4px_4px_0_rgba(22,21,15,0.12)] transition-colors focus-within:border-crimson-500"
+              role="search"
+              :initial="{ opacity: 0, y: 20 }"
+              :animate="{ opacity: 1, y: 0 }"
+              :transition="{ duration: 0.8, delay: 0.32, ease }"
+              @submit.prevent="scrollToCollection"
+            >
+              <Search :size="17" class="shrink-0 text-zinc-500" />
+              <input
+                type="search"
+                class="min-w-0 flex-1 bg-transparent py-1.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                placeholder="Cari Avanza, Innova, Honda…"
+                aria-label="Cari mobil di katalog"
+                :value="store.filters.search"
+                @input="onSearchInput"
+              />
+              <button
+                type="submit"
+                class="shrink-0 border-l border-white/15 pl-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-crimson-500 transition-colors hover:text-white"
+              >
+                Cari
+              </button>
+            </motion.form>
+
+            <motion.div
+              class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4"
+              :initial="{ opacity: 0, y: 20 }"
+              :animate="{ opacity: 1, y: 0 }"
+              :transition="{ duration: 0.8, delay: 0.4, ease }"
+            >
+              <motion.button
+                type="button"
+                class="btn-primary"
+                :while-hover="{ x: 2 }"
+                :while-tap="{ scale: 0.98 }"
+                :transition="{ type: 'spring', stiffness: 360, damping: 24 }"
+                @click="scrollToCollection"
+              >
+                Jelajahi Koleksi
+                <ArrowRight :size="15" />
+              </motion.button>
+              <a
+                :href="waLink"
+                target="_blank"
+                rel="noopener"
+                class="group inline-flex items-center gap-2 border-b border-white/30 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-zinc-300 transition-colors hover:border-crimson-500 hover:text-white"
+              >
+                <MessageCircle :size="14" class="text-crimson-500" />
+                Konsultasi via WhatsApp
+                <ArrowUpRight
+                  :size="13"
+                  class="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
+            </motion.div>
+
+            <motion.div
+              class="mt-12 grid max-w-lg grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-5"
+              :initial="{ opacity: 0, y: 24 }"
+              :animate="{ opacity: 1, y: 0 }"
+              :transition="{ duration: 0.8, delay: 0.5, ease }"
+            >
+              <div class="pr-4">
+                <p class="font-display text-4xl leading-none text-white sm:text-5xl">
+                  <AnimatedNumber :value="store.stats.total" />
+                </p>
+                <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-zinc-500 sm:text-[10px]">
+                  Unit terdaftar
+                </p>
+              </div>
+              <div class="px-4">
+                <p class="font-display text-4xl leading-none text-white sm:text-5xl">
+                  <AnimatedNumber :value="store.stats.tersedia" />
+                </p>
+                <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-zinc-500 sm:text-[10px]">
+                  Siap dibawa
+                </p>
+              </div>
+              <div class="pl-4">
+                <p class="font-display text-4xl leading-none text-white sm:text-5xl">
+                  <AnimatedNumber :value="store.stats.brandCount" />
+                </p>
+                <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-zinc-500 sm:text-[10px]">
+                  Merek resmi
+                </p>
+              </div>
+            </motion.div>
+          </div>
 
           <motion.div
-            class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4"
-            :initial="{ opacity: 0, y: 20 }"
+            class="relative lg:col-span-5"
+            :initial="{ opacity: 0, y: 36 }"
             :animate="{ opacity: 1, y: 0 }"
-            :transition="{ duration: 0.8, delay: 0.4, ease }"
+            :transition="{ duration: 0.85, delay: 0.2, ease }"
           >
-            <motion.button
-              type="button"
-              class="btn-primary"
-              :while-hover="{ x: 4 }"
-              :while-tap="{ scale: 0.98 }"
-              :transition="{ type: 'spring', stiffness: 360, damping: 24 }"
-              @click="scrollToCollection"
+            <div
+              class="relative border border-white/15 bg-ink-900 p-2.5 shadow-[7px_7px_0_#16150f]"
             >
-              Jelajahi Koleksi
-              <ArrowRight :size="15" />
-            </motion.button>
-            <a
-              :href="waLink"
-              target="_blank"
-              rel="noopener"
-              class="group inline-flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-300 transition-colors hover:text-white"
-            >
-              <MessageCircle :size="14" class="text-crimson-400" />
-              Konsultasi via WhatsApp
-              <ArrowUpRight
-                :size="13"
-                class="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </a>
-          </motion.div>
-        </div>
+              <span
+                class="absolute -right-3 -top-3 z-10 rotate-[4deg] border border-white bg-crimson-500 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#faf7ee] shadow-[3px_3px_0_#16150f]"
+              >
+                Edisi 2026
+              </span>
 
-        <motion.div
-          class="mt-12 grid items-end gap-8 border-t border-white/15 pt-6 lg:grid-cols-12"
-          :initial="{ opacity: 0, y: 24 }"
-          :animate="{ opacity: 1, y: 0 }"
-          :transition="{ duration: 0.8, delay: 0.5, ease }"
-        >
-          <div class="grid grid-cols-3 gap-6 sm:gap-10 lg:col-span-6">
-            <div>
-              <p class="font-display text-4xl leading-none text-white sm:text-5xl">
-                <AnimatedNumber :value="store.stats.total" />
-              </p>
-              <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400 sm:text-[10px]">
-                Unit terdaftar
-              </p>
-            </div>
-            <div>
-              <p class="font-display text-4xl leading-none text-white sm:text-5xl">
-                <AnimatedNumber :value="store.stats.tersedia" />
-              </p>
-              <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400 sm:text-[10px]">
-                Siap dibawa
-              </p>
-            </div>
-            <div>
-              <p class="font-display text-4xl leading-none text-white sm:text-5xl">
-                <AnimatedNumber :value="store.stats.brandCount" />
-              </p>
-              <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.22em] text-zinc-400 sm:text-[10px]">
-                Merek resmi
-              </p>
-            </div>
-          </div>
+              <div class="relative aspect-[4/3] overflow-hidden border border-white/10 bg-ink-850">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    :key="heroIndex"
+                    :src="heroSlides[heroIndex].src"
+                    :alt="`Mobil ${heroSlides[heroIndex].label} — AutoPrime Showroom`"
+                    class="absolute inset-0 h-full w-full object-cover"
+                    :initial="{ opacity: 0, scale: 1.04 }"
+                    :animate="{ opacity: 1, scale: 1 }"
+                    :exit="{ opacity: 0 }"
+                    :transition="{ duration: 0.8, ease }"
+                  />
+                </AnimatePresence>
+                <div
+                  class="absolute left-3 top-3 border border-white/20 bg-ink-950/90 px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-white"
+                >
+                  Koleksi unggulan
+                </div>
+              </div>
 
-          <div class="lg:col-span-6 lg:flex lg:flex-col lg:items-end">
-            <div class="flex w-full items-end justify-between gap-8 lg:w-auto">
-              <AnimatePresence mode="wait">
+              <div class="flex items-center justify-between gap-4 px-1 pb-1 pt-3">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    :key="heroIndex"
+                    :initial="{ opacity: 0, x: -14 }"
+                    :animate="{ opacity: 1, x: 0 }"
+                    :exit="{ opacity: 0, x: 10 }"
+                    :transition="{ duration: 0.45, ease }"
+                  >
+                    <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-zinc-500">
+                      Plate {{ pad(heroIndex) }} / 03
+                    </p>
+                    <p class="mt-1 font-display text-2xl leading-none text-white">
+                      {{ heroSlides[heroIndex].label }}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+
+                <div class="flex shrink-0 items-center gap-2">
+                  <button
+                    v-for="(slide, i) in heroSlides"
+                    :key="slide.label"
+                    type="button"
+                    class="border-b-2 pb-0.5 font-mono text-[10px] font-bold tracking-[0.08em] transition-colors"
+                    :class="
+                      i === heroIndex
+                        ? 'border-crimson-500 text-white'
+                        : 'border-transparent text-zinc-500 hover:text-zinc-200'
+                    "
+                    :aria-label="`Tampilkan ${slide.label}`"
+                    @click="selectHero(i)"
+                  >
+                    {{ pad(i) }}
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-2 h-1 w-full overflow-hidden bg-ink-700">
                 <motion.div
-                  :key="heroIndex"
-                  :initial="{ opacity: 0, x: -14 }"
-                  :animate="{ opacity: 1, x: 0 }"
-                  :exit="{ opacity: 0, x: 10 }"
-                  :transition="{ duration: 0.45, ease }"
-                >
-                  <p class="font-mono text-[9px] uppercase tracking-[0.24em] text-zinc-400">
-                    Koleksi unggulan
-                  </p>
-                  <p class="mt-1 font-display text-2xl italic text-white sm:text-[28px]">
-                    {{ heroSlides[heroIndex].label }}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-
-              <div class="flex shrink-0 items-center gap-3">
-                <button
-                  v-for="(slide, i) in heroSlides"
-                  :key="slide.label"
-                  type="button"
-                  class="border-b pb-1 font-mono text-[10px] tracking-[0.18em] transition-colors"
-                  :class="
-                    i === heroIndex
-                      ? 'border-crimson-500 text-white'
-                      : 'border-transparent text-zinc-500 hover:text-zinc-200'
-                  "
-                  :aria-label="`Tampilkan ${slide.label}`"
-                  @click="selectHero(i)"
-                >
-                  {{ pad(i) }}
-                </button>
+                  :key="`progress-${heroIndex}`"
+                  class="h-full origin-left bg-crimson-500"
+                  :initial="{ scaleX: 0 }"
+                  :animate="{ scaleX: 1 }"
+                  :transition="{ duration: 6, ease: 'linear' }"
+                />
               </div>
             </div>
-            <div class="mt-4 h-px w-full overflow-hidden bg-white/15 lg:w-56">
-              <motion.div
-                :key="`progress-${heroIndex}`"
-                class="h-full origin-left bg-crimson-500"
-                :initial="{ scaleX: 0 }"
-                :animate="{ scaleX: 1 }"
-                :transition="{ duration: 6, ease: 'linear' }"
-              />
+
+            <div class="mt-6 flex gap-2.5">
+              <button
+                v-for="(slide, i) in heroSlides"
+                :key="slide.label"
+                type="button"
+                class="relative h-16 w-24 shrink-0 overflow-hidden border bg-ink-900 p-1 transition-all"
+                :class="
+                  i === heroIndex
+                    ? 'border-crimson-500 shadow-[3px_3px_0_#16150f]'
+                    : 'border-white/15 opacity-70 hover:opacity-100'
+                "
+                :aria-label="`Tampilkan ${slide.label}`"
+                @click="selectHero(i)"
+              >
+                <img :src="slide.src" :alt="slide.label" class="h-full w-full object-cover" />
+              </button>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
 

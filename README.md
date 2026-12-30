@@ -11,7 +11,7 @@ Monorepo aplikasi showroom mobil **AutoPrime Showroom**:
 - **Dashboard admin** — statistik unit, tabel data, tambah/edit/hapus unit dengan validasi dan konfirmasi, toast notification.
 - **Konten pendukung** — keunggulan layanan, testimoni pelanggan, FAQ interaktif, banner CTA.
 - **Animasi** — Motion for Vue (Framer Motion) untuk hero full-bleed, transisi halaman, modal, dan animasi scroll yang halus; seluruh logika bertipe TypeScript strict (`vue-tsc`).
-- **Desain** — arah editorial showroom: warna warm-black, aksen merah balap, tipografi tebal Archivo + Inter Tight, garis tipis, sudut tegas tanpa glassmorphism, grid asimetris, marquee brand, responsif mobile-first, bahasa Indonesia.
+- **Desain** — penggabungan dua tema: katalog cetak terang (kertas krem, tinta hitam, aksen cobalt, label harga, shadow offset) dengan section tinta gelap (marquee brand, keunggulan, CTA, footer). Hirarki jelas: judul Archivo bold, body Inter Tight, label sans semibold, CTA utama biru solid vs sekunder outline/underline.
 
 ## Menjalankan dengan Docker (paling mudah)
 
