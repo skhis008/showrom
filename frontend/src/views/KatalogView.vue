@@ -147,9 +147,9 @@ const emptyActionLabel = computed<string>(() =>
           <span class="hidden sm:inline">Jakarta, Indonesia</span>
         </motion.div>
 
-        <div class="mt-12 max-w-4xl sm:mt-16">
+        <div class="mt-10 max-w-5xl sm:mt-14">
           <motion.h1
-            class="font-display text-[clamp(3.1rem,8.6vw,7.5rem)] leading-[0.9] tracking-[-0.02em] text-white"
+            class="font-display text-[clamp(2.4rem,7.4vw,6.4rem)] leading-[0.95] tracking-[-0.03em] text-white"
             :initial="{ opacity: 0, y: 36 }"
             :animate="{ opacity: 1, y: 0 }"
             :transition="{ duration: 0.9, delay: 0.1, ease }"
@@ -160,7 +160,7 @@ const emptyActionLabel = computed<string>(() =>
           </motion.h1>
 
           <motion.p
-            class="mt-7 max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-base"
+            class="mt-6 max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-base"
             :initial="{ opacity: 0, y: 24 }"
             :animate="{ opacity: 1, y: 0 }"
             :transition="{ duration: 0.8, delay: 0.22, ease }"
@@ -228,7 +228,7 @@ const emptyActionLabel = computed<string>(() =>
         </div>
 
         <motion.div
-          class="mt-14 grid items-end gap-8 border-t border-white/15 pt-6 lg:grid-cols-12"
+          class="mt-12 grid items-end gap-8 border-t border-white/15 pt-6 lg:grid-cols-12"
           :initial="{ opacity: 0, y: 24 }"
           :animate="{ opacity: 1, y: 0 }"
           :transition="{ duration: 0.8, delay: 0.5, ease }"

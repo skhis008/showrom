@@ -2,8 +2,8 @@
 
 @theme {
   --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Archivo Variable", "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-ink-950: #080807;
   --color-ink-900: #0d0c0a;
@@ -187,8 +187,16 @@
 }
 
 .font-display {
-  font-weight: 400 !important;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-weight: 800 !important;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.font-mono {
+  font-family: var(--font-sans) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
 }
 
 /* Reveal on scroll (dipakai oleh directive v-reveal) */

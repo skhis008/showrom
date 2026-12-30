@@ -70,7 +70,7 @@ watch(
 
       <div class="mt-2 flex items-start justify-between gap-4">
         <h3
-          class="line-clamp-1 font-display text-2xl leading-tight text-white transition-colors duration-300 group-hover:text-crimson-300"
+          class="line-clamp-2 font-display text-xl leading-[1.15] text-white transition-colors duration-300 group-hover:text-crimson-300 sm:text-[22px]"
         >
           {{ mobil.nama }}
         </h3>
