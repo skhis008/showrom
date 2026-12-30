@@ -39,6 +39,19 @@ Dokumentasi interaktif tersedia via **Scramble** di `/docs/api`.
 | `bahan_bakar` | enum | `Bensin` / `Diesel` / `Hybrid` / `Listrik` (wajib) |
 | `status` | enum | `tersedia` / `sold` (wajib) |
 | `foto` | string (URL) | URL foto unit (opsional) |
+| `warna` | string | Warna unit (opsional) |
+| `kilometer` | integer | Jarak tempuh dalam km (opsional) |
+| `plat_nomor` | string | Nomor polisi kendaraan (opsional) |
+| `deskripsi` | text | Deskripsi singkat unit (opsional) |
+
+## 🌐 Integrasi Frontend (Monorepo)
+
+Frontend Vue 3 berada di folder `frontend/` dan mengonsumsi endpoint `/api/mobil`.
+
+- Atur origin yang diizinkan melalui `CORS_ALLOWED_ORIGINS` di `.env` (pisahkan dengan koma, gunakan `*` untuk semua origin; contoh: `http://localhost:5173`).
+- Jalankan backend + frontend sekaligus dengan `docker compose up --build` dari root repo.
+- Frontend secara default memakai `VITE_API_BASE_URL=http://localhost:8000/api`.
+- Kolom `kilometer` dan `foto` bersifat nullable sehingga unit dapat ditambahkan walau datanya belum lengkap.
 
 ## 📦 Contoh Respon
 
