@@ -258,13 +258,13 @@ const emptyActionLabel = computed<string>(() =>
                 Edisi 2026
               </span>
 
-              <div class="relative aspect-[4/3] overflow-hidden border border-white/10 bg-ink-850">
+              <div class="relative overflow-hidden bg-ink-850">
                 <AnimatePresence mode="wait">
                   <motion.img
                     :key="heroIndex"
                     :src="heroSlides[heroIndex].src"
                     :alt="`Mobil ${heroSlides[heroIndex].label} — AutoPrime Showroom`"
-                    class="absolute inset-0 h-full w-full object-cover"
+                    class="absolute left-0 top-0 right-0 bottom-0 h-full w-full object-cover"
                     :initial="{ opacity: 0, scale: 1.04 }"
                     :animate="{ opacity: 1, scale: 1 }"
                     :exit="{ opacity: 0 }"
