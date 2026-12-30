@@ -10,8 +10,6 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.1",
-    "@fontsource-variable/inter-tight": "^6.0.1",
     "axios": "^1.23.0",
     "lucide-vue-next": "^1.0.0",
     "motion-v": "^2.15.0",

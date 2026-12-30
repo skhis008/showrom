@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { AnimatePresence, motion } from 'motion-v'
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion-v'
 import {
   AlertTriangle,
   ArrowRight,
@@ -8,6 +8,9 @@ import {
   MessageCircle,
   RefreshCw,
   Search,
+  ShieldCheck,
+  Sparkles,
+  Star,
 } from 'lucide-vue-next'
 import { useMobilStore } from '../stores/mobil'
 import type { Mobil } from '../types/mobil'
@@ -37,20 +40,17 @@ const waLink =
 const heroSlides = [
   {
     label: 'Sport & Premium',
-    src: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=2200&q=80',
+    src: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1600&q=80',
   },
   {
     label: 'Sedan Eksekutif',
-    src: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=2200&q=80',
+    src: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1600&q=80',
   },
   {
     label: 'Gran Turismo',
-    src: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=80',
+    src: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80',
   },
 ]
-
-const pad = (value: number): string => String(value + 1).padStart(2, '0')
-
 const heroIndex = ref(0)
 let heroTimer: ReturnType<typeof setInterval> | undefined
 
@@ -71,6 +71,28 @@ onMounted(startHeroTimer)
 onUnmounted(() => {
   clearInterval(heroTimer)
 })
+
+const tiltX = useMotionValue(0)
+const tiltY = useMotionValue(0)
+const rotateX = useSpring(useTransform(tiltY, [-0.5, 0.5], [5, -5]), {
+  stiffness: 150,
+  damping: 18,
+})
+const rotateY = useSpring(useTransform(tiltX, [-0.5, 0.5], [-7, 7]), {
+  stiffness: 150,
+  damping: 18,
+})
+
+const onStageMove = (event: MouseEvent): void => {
+  const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
+  tiltX.set((event.clientX - rect.left) / rect.width - 0.5)
+  tiltY.set((event.clientY - rect.top) / rect.height - 0.5)
+}
+
+const onStageLeave = (): void => {
+  tiltX.set(0)
+  tiltY.set(0)
+}
 
 const ease: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
@@ -118,231 +140,313 @@ const emptyActionLabel = computed<string>(() =>
 
 <template>
   <div>
-    <section class="relative overflow-hidden border-b border-white/10 pb-14 pt-28 sm:pb-20 sm:pt-36">
-      <div class="container-wide">
-        <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div class="flex flex-col lg:col-span-7">
-            <motion.div
-              class="flex items-center justify-between gap-4 border-b border-white/15 pb-4 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500"
-              :initial="{ opacity: 0, y: -12 }"
-              :animate="{ opacity: 1, y: 0 }"
+    <section class="relative overflow-hidden pb-14 pt-28 sm:pb-20 sm:pt-32 lg:pt-36">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          class="bg-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_top,black_15%,transparent_72%)]"
+        />
+        <motion.div
+          class="absolute left-1/2 top-[-10rem] h-[38rem] w-[38rem] -translate-x-1/2 rounded-full bg-crimson-600/20 blur-[140px]"
+          :animate="{ opacity: [0.65, 1, 0.65], scale: [1, 1.08, 1] }"
+          :transition="{ duration: 7, repeat: Infinity, ease: 'easeInOut' }"
+        />
+        <div
+          class="absolute left-[4%] top-40 h-48 w-48 animate-float rounded-full bg-crimson-500/10 blur-3xl"
+        />
+        <div
+          class="absolute right-[4%] top-24 h-60 w-60 animate-float-slow rounded-full bg-fuchsia-700/10 blur-3xl"
+        />
+      </div>
+
+      <div class="container-wide relative">
+        <div class="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
+          <div class="text-center lg:text-left">
+            <motion.span
+              class="eyebrow mx-auto w-fit lg:mx-0"
+              :initial="{ opacity: 0, y: 16, scale: 0.94 }"
+              :animate="{ opacity: 1, y: 0, scale: 1 }"
               :transition="{ duration: 0.6, ease }"
             >
-              <span>Katalog Edisi 2026 — Vol. 01</span>
-              <span class="hidden sm:inline">Jakarta, Indonesia</span>
-            </motion.div>
+              <Sparkles :size="13" />
+              Showroom Mobil Premium
+            </motion.span>
 
             <motion.h1
-              class="mt-10 font-display text-[clamp(2.5rem,6.2vw,5.4rem)] leading-[0.95] text-white"
-              :initial="{ opacity: 0, y: 36 }"
+              class="mt-5 font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl xl:text-7xl"
+              :initial="{ opacity: 0, y: 28 }"
               :animate="{ opacity: 1, y: 0 }"
-              :transition="{ duration: 0.9, delay: 0.1, ease }"
+              :transition="{ duration: 0.75, delay: 0.08, ease }"
             >
-              Mobil impian,
+              Mobil Impian,
               <br />
-              <em class="italic text-crimson-500">tanpa kompromi.</em>
+              <span class="text-gradient-crimson">Siap Dikendarai.</span>
             </motion.h1>
 
             <motion.p
-              class="mt-6 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base"
-              :initial="{ opacity: 0, y: 24 }"
+              class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg lg:mx-0"
+              :initial="{ opacity: 0, y: 22 }"
               :animate="{ opacity: 1, y: 0 }"
-              :transition="{ duration: 0.8, delay: 0.22, ease }"
+              :transition="{ duration: 0.7, delay: 0.18, ease }"
             >
-              Koleksi mobil terkurasi dari merek terpercaya. Harga transparan, unit terinspeksi
-              150 titik, dan proses kepemilikan yang tenang dari awal hingga serah terima.
+              AutoPrime Showroom menghadirkan koleksi mobil terkurasi dari brand terpercaya —
+              harga transparan, unit terinspeksi, dan proses kepemilikan yang cepat.
             </motion.p>
 
             <motion.form
-              class="mt-8 flex max-w-lg items-center gap-3 border border-white/25 bg-ink-900 px-4 py-2.5 shadow-[4px_4px_0_rgba(244,239,230,0.12)] transition-colors focus-within:border-crimson-500"
+              class="mx-auto mt-8 flex max-w-xl items-center gap-2 rounded-2xl border border-white/10 bg-ink-850/85 p-2 shadow-[0_24px_60px_-30px_rgba(225,29,72,0.55)] backdrop-blur-xl transition focus-within:border-crimson-500/50 lg:mx-0"
               role="search"
-              :initial="{ opacity: 0, y: 20 }"
+              :initial="{ opacity: 0, y: 22 }"
               :animate="{ opacity: 1, y: 0 }"
-              :transition="{ duration: 0.8, delay: 0.32, ease }"
+              :transition="{ duration: 0.7, delay: 0.28, ease }"
               @submit.prevent="scrollToCollection"
             >
-              <Search :size="17" class="shrink-0 text-zinc-500" />
+              <Search :size="19" class="ml-3 shrink-0 text-zinc-500" />
               <input
                 type="search"
-                class="min-w-0 flex-1 bg-transparent py-1.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none"
-                placeholder="Cari Avanza, Innova, Honda…"
+                class="min-w-0 flex-1 bg-transparent px-2 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                placeholder="Cari Avanza, Innova, Honda..."
                 aria-label="Cari mobil di katalog"
                 :value="store.filters.search"
                 @input="onSearchInput"
               />
-              <button
+              <motion.button
                 type="submit"
-                class="shrink-0 border-l border-white/15 pl-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-crimson-500 transition-colors hover:text-white"
+                class="btn-primary shrink-0 px-4 py-2.5 text-xs"
+                :while-hover="{ scale: 1.04 }"
+                :while-tap="{ scale: 0.96 }"
               >
-                Cari
-              </button>
+                <Search :size="15" />
+                <span class="hidden sm:inline">Cari</span>
+              </motion.button>
             </motion.form>
 
             <motion.div
-              class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4"
-              :initial="{ opacity: 0, y: 20 }"
+              class="mx-auto mt-5 flex max-w-xl flex-wrap items-center justify-center gap-3 lg:mx-0 lg:justify-start"
+              :initial="{ opacity: 0, y: 22 }"
               :animate="{ opacity: 1, y: 0 }"
-              :transition="{ duration: 0.8, delay: 0.4, ease }"
+              :transition="{ duration: 0.7, delay: 0.36, ease }"
             >
               <motion.button
                 type="button"
                 class="btn-primary"
-                :while-hover="{ x: 2 }"
-                :while-tap="{ scale: 0.98 }"
-                :transition="{ type: 'spring', stiffness: 360, damping: 24 }"
+                :while-hover="{ scale: 1.04, y: -2 }"
+                :while-tap="{ scale: 0.96 }"
+                :transition="{ type: 'spring', stiffness: 400, damping: 22 }"
                 @click="scrollToCollection"
               >
                 Jelajahi Koleksi
-                <ArrowRight :size="15" />
+                <ArrowRight :size="16" />
               </motion.button>
-              <a
+              <motion.a
                 :href="waLink"
                 target="_blank"
                 rel="noopener"
-                class="group inline-flex items-center gap-2 border-b border-white/30 pb-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-zinc-300 transition-colors hover:border-crimson-500 hover:text-white"
+                class="btn-ghost"
+                :while-hover="{ scale: 1.04, y: -2 }"
+                :while-tap="{ scale: 0.96 }"
+                :transition="{ type: 'spring', stiffness: 400, damping: 22 }"
               >
-                <MessageCircle :size="14" class="text-crimson-500" />
-                Konsultasi via WhatsApp
-                <ArrowUpRight
-                  :size="13"
-                  class="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </a>
+                <MessageCircle :size="16" />
+                Konsultasi Gratis
+              </motion.a>
             </motion.div>
 
             <motion.div
-              class="mt-12 grid max-w-lg grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-5"
-              :initial="{ opacity: 0, y: 24 }"
+              class="mx-auto mt-9 grid max-w-xl grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-ink-850/70 py-4 backdrop-blur-xl lg:mx-0"
+              :initial="{ opacity: 0, y: 22 }"
               :animate="{ opacity: 1, y: 0 }"
-              :transition="{ duration: 0.8, delay: 0.5, ease }"
+              :transition="{ duration: 0.7, delay: 0.46, ease }"
             >
-              <div class="pr-4">
-                <p class="font-display text-4xl leading-none text-white sm:text-5xl">
+              <div class="px-3 text-center lg:px-5 lg:text-left">
+                <p class="font-display text-2xl font-bold text-white sm:text-3xl">
                   <AnimatedNumber :value="store.stats.total" />
                 </p>
-                <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-zinc-500 sm:text-[10px]">
-                  Unit terdaftar
+                <p
+                  class="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500 sm:text-[11px]"
+                >
+                  Total Unit
                 </p>
               </div>
-              <div class="px-4">
-                <p class="font-display text-4xl leading-none text-white sm:text-5xl">
+              <div class="px-3 text-center lg:px-5 lg:text-left">
+                <p class="font-display text-2xl font-bold text-emerald-400 sm:text-3xl">
                   <AnimatedNumber :value="store.stats.tersedia" />
                 </p>
-                <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-zinc-500 sm:text-[10px]">
-                  Siap dibawa
+                <p
+                  class="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500 sm:text-[11px]"
+                >
+                  Tersedia
                 </p>
               </div>
-              <div class="pl-4">
-                <p class="font-display text-4xl leading-none text-white sm:text-5xl">
+              <div class="px-3 text-center lg:px-5 lg:text-left">
+                <p class="font-display text-2xl font-bold text-white sm:text-3xl">
                   <AnimatedNumber :value="store.stats.brandCount" />
                 </p>
-                <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-zinc-500 sm:text-[10px]">
-                  Merek resmi
+                <p
+                  class="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500 sm:text-[11px]"
+                >
+                  Brand
                 </p>
               </div>
             </motion.div>
           </div>
 
           <motion.div
-            class="relative lg:col-span-5"
-            :initial="{ opacity: 0, y: 36 }"
-            :animate="{ opacity: 1, y: 0 }"
+            class="relative mx-auto w-full max-w-2xl lg:max-w-none"
+            :initial="{ opacity: 0, y: 36, scale: 0.96 }"
+            :animate="{ opacity: 1, y: 0, scale: 1 }"
             :transition="{ duration: 0.85, delay: 0.2, ease }"
+            @mousemove="onStageMove"
+            @mouseleave="onStageLeave"
           >
             <div
-              class="relative border border-white/15 bg-ink-900 p-2.5 shadow-[7px_7px_0_rgba(244,239,230,0.85)]"
-            >
-              <span
-                class="absolute -right-3 -top-3 z-10 rotate-[4deg] border border-white bg-crimson-500 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#faf7ee] shadow-[3px_3px_0_rgba(244,239,230,0.85)]"
-              >
-                Edisi 2026
-              </span>
+              class="pointer-events-none absolute -inset-8 rounded-[3rem] bg-gradient-to-tr from-crimson-600/25 via-crimson-500/5 to-transparent blur-2xl"
+            />
 
-              <div class="relative aspect-[4/3] overflow-hidden border border-white/10 bg-ink-850">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    :key="heroIndex"
-                    :src="heroSlides[heroIndex].src"
-                    :alt="`Mobil ${heroSlides[heroIndex].label} — AutoPrime Showroom`"
-                    class="absolute inset-0 h-full w-full object-cover"
-                    :initial="{ opacity: 0, scale: 1.04 }"
-                    :animate="{ opacity: 1, scale: 1 }"
-                    :exit="{ opacity: 0 }"
-                    :transition="{ duration: 0.8, ease }"
+            <div class="relative" style="perspective: 1400px">
+              <motion.div
+                class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-ink-900 shadow-[0_50px_120px_-45px_rgba(225,29,72,0.7)]"
+                :style="{ rotateX, rotateY, transformStyle: 'preserve-3d' }"
+              >
+                <div class="relative aspect-[16/10] w-full bg-ink-900 sm:aspect-[16/9]">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      :key="heroIndex"
+                      :src="heroSlides[heroIndex].src"
+                      :alt="`Mobil ${heroSlides[heroIndex].label} AutoPrime Showroom`"
+                      class="absolute inset-0 h-full w-full object-cover"
+                      :initial="{ opacity: 0, scale: 1.08 }"
+                      :animate="{ opacity: 1, scale: 1 }"
+                      :exit="{ opacity: 0, scale: 0.98 }"
+                      :transition="{ duration: 0.8, ease }"
+                    />
+                  </AnimatePresence>
+                  <div
+                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/20 to-ink-950/30"
                   />
-                </AnimatePresence>
-                <div
-                  class="absolute left-3 top-3 border border-white/20 bg-ink-950/90 px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-white"
-                >
-                  Koleksi unggulan
-                </div>
-              </div>
+                  <div
+                    class="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950/50 via-transparent to-transparent"
+                  />
 
-              <div class="flex items-center justify-between gap-4 px-1 pb-1 pt-3">
-                <AnimatePresence mode="wait">
+                  <div class="absolute left-4 top-4 flex items-center gap-2">
+                    <span
+                      class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-ink-950/60 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-100 backdrop-blur-md"
+                    >
+                      <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-crimson-400" />
+                      AutoPrime Showroom
+                    </span>
+                  </div>
+
+                  <div
+                    class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 sm:inset-x-6 sm:bottom-6"
+                  >
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        :key="heroIndex"
+                        class="min-w-0"
+                        :initial="{ opacity: 0, x: -18 }"
+                        :animate="{ opacity: 1, x: 0 }"
+                        :exit="{ opacity: 0, x: 14 }"
+                        :transition="{ duration: 0.45, ease }"
+                      >
+                        <p
+                          class="text-[10px] font-semibold uppercase tracking-[0.22em] text-crimson-300"
+                        >
+                          Koleksi Unggulan
+                        </p>
+                        <h2 class="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
+                          {{ heroSlides[heroIndex].label }}
+                        </h2>
+                        <p class="mt-1 hidden items-center gap-1.5 text-xs text-zinc-300 sm:flex">
+                          <ShieldCheck :size="14" class="text-emerald-400" />
+                          Inspeksi 150 titik • Garansi mesin
+                        </p>
+                      </motion.div>
+                    </AnimatePresence>
+                    <motion.button
+                      type="button"
+                      class="group inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-crimson-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_14px_38px_-14px_rgba(225,29,72,0.9)] transition hover:bg-crimson-500"
+                      :while-hover="{ scale: 1.05 }"
+                      :while-tap="{ scale: 0.95 }"
+                      @click="scrollToCollection"
+                    >
+                      Lihat Semua
+                      <ArrowUpRight
+                        :size="14"
+                        class="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      />
+                    </motion.button>
+                  </div>
+
                   <motion.div
-                    :key="heroIndex"
-                    :initial="{ opacity: 0, x: -14 }"
-                    :animate="{ opacity: 1, x: 0 }"
-                    :exit="{ opacity: 0, x: 10 }"
-                    :transition="{ duration: 0.45, ease }"
-                  >
-                    <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-zinc-500">
-                      Plate {{ pad(heroIndex) }} / 03
-                    </p>
-                    <p class="mt-1 font-display text-2xl leading-none text-white">
-                      {{ heroSlides[heroIndex].label }}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-
-                <div class="flex shrink-0 items-center gap-2">
-                  <button
-                    v-for="(slide, i) in heroSlides"
-                    :key="slide.label"
-                    type="button"
-                    class="border-b-2 pb-0.5 font-mono text-[10px] font-bold tracking-[0.08em] transition-colors"
-                    :class="
-                      i === heroIndex
-                        ? 'border-crimson-500 text-white'
-                        : 'border-transparent text-zinc-500 hover:text-zinc-200'
-                    "
-                    :aria-label="`Tampilkan ${slide.label}`"
-                    @click="selectHero(i)"
-                  >
-                    {{ pad(i) }}
-                  </button>
+                    :key="`progress-${heroIndex}`"
+                    class="absolute inset-x-0 bottom-0 z-10 h-0.5 origin-left bg-gradient-to-r from-crimson-600 via-crimson-400 to-crimson-300"
+                    :initial="{ scaleX: 0 }"
+                    :animate="{ scaleX: 1 }"
+                    :transition="{ duration: 6, ease: 'linear' }"
+                  />
                 </div>
-              </div>
+              </motion.div>
 
-              <div class="mt-2 h-1 w-full overflow-hidden bg-ink-700">
-                <motion.div
-                  :key="`progress-${heroIndex}`"
-                  class="h-full origin-left bg-crimson-500"
-                  :initial="{ scaleX: 0 }"
-                  :animate="{ scaleX: 1 }"
-                  :transition="{ duration: 6, ease: 'linear' }"
-                />
-              </div>
-            </div>
-
-            <div class="mt-6 flex gap-2.5">
-              <button
-                v-for="(slide, i) in heroSlides"
-                :key="slide.label"
-                type="button"
-                class="relative h-16 w-24 shrink-0 overflow-hidden border bg-ink-900 p-1 transition-all"
-                :class="
-                  i === heroIndex
-                    ? 'border-crimson-500 shadow-[3px_3px_0_rgba(244,239,230,0.85)]'
-                    : 'border-white/15 opacity-70 hover:opacity-100'
-                "
-                :aria-label="`Tampilkan ${slide.label}`"
-                @click="selectHero(i)"
+              <motion.div
+                class="absolute -left-5 top-1/2 hidden -translate-y-1/2 items-center gap-2.5 rounded-2xl border border-white/10 bg-ink-900/90 px-4 py-3 shadow-xl backdrop-blur-xl sm:flex"
+                :animate="{ y: [0, -10, 0] }"
+                :transition="{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }"
               >
-                <img :src="slide.src" :alt="slide.label" class="h-full w-full object-cover" />
-              </button>
+                <span
+                  class="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400"
+                >
+                  <ShieldCheck :size="17" />
+                </span>
+                <div>
+                  <p class="text-xs font-semibold text-white">Inspeksi 150 Titik</p>
+                  <p class="text-[10px] text-zinc-500">Unit terverifikasi</p>
+                </div>
+              </motion.div>
+
+              <motion.div
+                class="absolute -right-4 -top-5 hidden items-center gap-2.5 rounded-2xl border border-white/10 bg-ink-900/90 px-4 py-3 shadow-xl backdrop-blur-xl sm:flex"
+                :animate="{ y: [0, 9, 0] }"
+                :transition="{ duration: 5.4, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }"
+              >
+                <span
+                  class="flex h-9 w-9 items-center justify-center rounded-xl border border-crimson-500/25 bg-crimson-600/10 text-crimson-300"
+                >
+                  <Star :size="17" />
+                </span>
+                <div>
+                  <p class="text-xs font-semibold text-white">4.9/5 Rating</p>
+                  <p class="text-[10px] text-zinc-500">500+ pelanggan</p>
+                </div>
+              </motion.div>
             </div>
+
+            <div class="mt-5 flex items-center justify-between gap-4">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                Galeri Showroom
+              </span>
+              <div class="flex items-center gap-2">
+                <motion.button
+                  v-for="(slide, i) in heroSlides"
+                  :key="slide.label"
+                  type="button"
+                  class="relative h-14 w-20 overflow-hidden rounded-xl border transition sm:h-16 sm:w-24"
+                  :class="
+                    i === heroIndex
+                      ? 'border-crimson-500 ring-2 ring-crimson-500/30'
+                      : 'border-white/10 opacity-60 hover:opacity-100'
+                  "
+                  :aria-label="`Tampilkan ${slide.label}`"
+                  :while-hover="{ y: -4, scale: 1.04 }"
+                  :while-tap="{ scale: 0.95 }"
+                  :transition="{ type: 'spring', stiffness: 350, damping: 22 }"
+                  @click="selectHero(i)"
+                >
+                  <img :src="slide.src" :alt="slide.label" class="h-full w-full object-cover" />
+                </motion.button>
+              </div>
+            </div>
+
+            <div class="mx-auto mt-2 h-8 w-3/4 rounded-[100%] bg-crimson-600/20 blur-2xl" />
           </motion.div>
         </div>
       </div>
@@ -350,35 +454,26 @@ const emptyActionLabel = computed<string>(() =>
 
     <BrandStrip />
 
-    <section id="koleksi" ref="collectionEl" class="container-wide scroll-mt-20 py-20 sm:py-24">
-      <div class="mb-10 grid items-end gap-6 lg:grid-cols-12">
+    <section id="koleksi" ref="collectionEl" class="container-wide scroll-mt-24 pb-10 pt-10 sm:pt-14">
+      <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <motion.div
-          class="lg:col-span-7"
-          :initial="{ opacity: 0, y: 26 }"
+          :initial="{ opacity: 0, y: 24 }"
           :while-in-view="{ opacity: 1, y: 0 }"
           :viewport="{ once: true, amount: 0.5 }"
-          :transition="{ duration: 0.7, ease }"
+          :transition="{ duration: 0.6, ease }"
         >
-          <span class="eyebrow">01 — Koleksi</span>
-          <h2 class="mt-5 font-display text-4xl leading-[0.95] text-white sm:text-5xl lg:text-6xl">
-            Unit pilihan,
-            <br />
-            <span class="italic text-zinc-400">siap dikendarai.</span>
+          <span class="eyebrow">Koleksi</span>
+          <h2 class="mt-3 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Unit Pilihan
           </h2>
+          <p class="mt-1.5 text-sm text-zinc-400">
+            <template v-if="!store.loading && !store.error && store.sorted.length">
+              Menampilkan {{ rangeStart }}–{{ rangeEnd }} dari {{ store.sorted.length }} unit
+              <span v-if="store.activeFilterCount > 0">(difilter)</span>
+            </template>
+            <template v-else>Jelajahi koleksi mobil terbaik kami.</template>
+          </p>
         </motion.div>
-        <motion.p
-          class="text-sm leading-relaxed text-zinc-400 lg:col-span-5 lg:justify-self-end lg:text-right"
-          :initial="{ opacity: 0, y: 20 }"
-          :while-in-view="{ opacity: 1, y: 0 }"
-          :viewport="{ once: true, amount: 0.5 }"
-          :transition="{ duration: 0.7, delay: 0.1, ease }"
-        >
-          <template v-if="!store.loading && !store.error && store.sorted.length">
-            Menampilkan {{ rangeStart }}–{{ rangeEnd }} dari {{ store.sorted.length }} unit
-            <span v-if="store.activeFilterCount > 0">(difilter)</span>.
-          </template>
-          <template v-else>Jelajahi koleksi mobil terkurasi kami.</template>
-        </motion.p>
       </div>
 
       <motion.div
@@ -390,27 +485,27 @@ const emptyActionLabel = computed<string>(() =>
         <FilterBar />
       </motion.div>
 
-      <div class="mt-10">
+      <div class="mt-6">
         <div
           v-if="store.loading"
-          class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           <SkeletonCard v-for="n in 8" :key="n" />
         </div>
 
         <div
           v-else-if="store.error"
-          class="card flex flex-col items-center justify-center px-6 py-20 text-center"
+          class="card flex flex-col items-center justify-center px-6 py-16 text-center"
         >
           <span
-            class="flex h-14 w-14 items-center justify-center border border-red-500/30 text-red-400"
+            class="flex h-16 w-16 items-center justify-center rounded-2xl border border-red-500/25 bg-red-500/10 text-red-400"
           >
-            <AlertTriangle :size="24" />
+            <AlertTriangle :size="28" />
           </span>
-          <h3 class="mt-6 font-display text-2xl text-white">Gagal memuat data</h3>
+          <h3 class="mt-5 font-display text-lg font-semibold text-white">Gagal Memuat Data</h3>
           <p class="mt-2 max-w-md text-sm leading-relaxed text-zinc-400">{{ store.error }}</p>
-          <button type="button" class="btn-primary mt-7" @click="store.fetchMobils(true)">
-            <RefreshCw :size="15" />
+          <button type="button" class="btn-primary mt-6" @click="store.fetchMobils(true)">
+            <RefreshCw :size="16" />
             Coba Lagi
           </button>
         </div>
@@ -427,7 +522,7 @@ const emptyActionLabel = computed<string>(() =>
           v-else
           tag="div"
           name="list"
-          class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           <MobilCard
             v-for="(mobil, index) in store.paged"
@@ -439,7 +534,7 @@ const emptyActionLabel = computed<string>(() =>
         </TransitionGroup>
       </div>
 
-      <div v-if="!store.loading && !store.error" class="mt-14">
+      <div v-if="!store.loading && !store.error" class="mt-10">
         <Pagination
           :page="Math.min(store.page, store.totalPages)"
           :total-pages="store.totalPages"

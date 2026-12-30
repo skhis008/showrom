@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { AnimatePresence, motion } from 'motion-v'
-import { ArrowUpRight, Menu, X } from 'lucide-vue-next'
+import { LayoutDashboard, Menu, X } from 'lucide-vue-next'
 import BrandLogo from './BrandLogo.vue'
 
 const route = useRoute()
@@ -31,39 +31,33 @@ watch(
 
 const linkClass = (active: boolean): string =>
   [
-    'relative inline-flex items-center px-1 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.22em] transition-colors duration-200',
-    active ? 'text-white' : 'text-zinc-500 hover:text-white',
+    'relative inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200',
+    active ? 'text-white' : 'text-zinc-400 hover:text-white',
   ].join(' ')
 </script>
 
 <template>
   <header
-    class="fixed inset-x-0 top-0 z-40 transition-colors duration-300"
+    class="fixed inset-x-0 top-0 z-40 transition-all duration-300"
     :class="
       scrolled || mobileOpen
-        ? 'border-b border-white/10 bg-ink-950/90 backdrop-blur-md'
-        : 'border-b border-white/[0.06] bg-transparent'
+        ? 'border-b border-white/[0.07] bg-ink-950/75 backdrop-blur-xl'
+        : 'border-b border-transparent bg-transparent'
     "
   >
     <div
-      v-if="!scrolled"
-      class="hidden bg-crimson-500 px-6 py-1.5 text-center font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-white sm:block"
-    >
-      Katalog Edisi 2026 — 100 Unit Terkurasi — Jakarta
-    </div>
-    <div
-      class="container-wide flex items-center justify-between gap-6 transition-all duration-300"
-      :class="scrolled ? 'h-16' : 'h-[76px]'"
+      class="container-wide flex items-center justify-between gap-4 transition-all duration-300"
+      :class="scrolled ? 'h-16' : 'h-[72px]'"
     >
       <BrandLogo />
 
-      <nav class="hidden items-center gap-8 md:flex" aria-label="Navigasi utama">
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
         <RouterLink to="/" :class="linkClass(route.path === '/')">
           Katalog
           <motion.span
             v-if="route.path === '/'"
             layout-id="nav-underline"
-            class="absolute inset-x-0 bottom-0 h-px bg-crimson-500"
+            class="absolute inset-x-3 -bottom-[1px] h-0.5 rounded-full bg-gradient-to-r from-crimson-500 to-crimson-700"
           />
         </RouterLink>
         <RouterLink to="/admin" :class="linkClass(route.path.startsWith('/admin'))">
@@ -71,27 +65,26 @@ const linkClass = (active: boolean): string =>
           <motion.span
             v-if="route.path.startsWith('/admin')"
             layout-id="nav-underline"
-            class="absolute inset-x-0 bottom-0 h-px bg-crimson-500"
+            class="absolute inset-x-3 -bottom-[1px] h-0.5 rounded-full bg-gradient-to-r from-crimson-500 to-crimson-700"
           />
         </RouterLink>
       </nav>
 
-      <div class="hidden items-center gap-5 md:flex">
-        <span class="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-600 lg:inline">
-          Jakarta — 06°12′S
-        </span>
-        <RouterLink to="/admin" class="btn-primary px-4 py-2.5 text-[10px]">
-          Kelola Unit
-          <ArrowUpRight :size="13" />
-        </RouterLink>
+      <div class="hidden items-center gap-2 md:flex">
+        <motion.div :while-hover="{ scale: 1.04 }" :while-tap="{ scale: 0.97 }">
+          <RouterLink to="/admin" class="btn-primary px-4 py-2.5 text-xs">
+            <LayoutDashboard :size="15" />
+            Kelola Unit
+          </RouterLink>
+        </motion.div>
       </div>
 
       <motion.button
         type="button"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-none border border-white/15 text-zinc-200 transition hover:border-white hover:text-white md:hidden"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-200 transition hover:bg-white/[0.08] md:hidden"
         :aria-expanded="mobileOpen"
         aria-label="Buka menu"
-        :while-tap="{ scale: 0.94 }"
+        :while-tap="{ scale: 0.92 }"
         @click="mobileOpen = !mobileOpen"
       >
         <AnimatePresence mode="wait" :initial="false">
@@ -103,7 +96,7 @@ const linkClass = (active: boolean): string =>
             :transition="{ duration: 0.18 }"
             class="inline-flex"
           >
-            <component :is="mobileOpen ? X : Menu" :size="19" />
+            <component :is="mobileOpen ? X : Menu" :size="20" />
           </motion.span>
         </AnimatePresence>
       </motion.button>
@@ -116,26 +109,34 @@ const linkClass = (active: boolean): string =>
         :animate="{ height: 'auto', opacity: 1 }"
         :exit="{ height: 0, opacity: 0 }"
         :transition="{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }"
-        class="overflow-hidden border-t border-white/10 bg-ink-950 md:hidden"
+        class="overflow-hidden border-t border-white/[0.07] bg-ink-950/95 backdrop-blur-xl md:hidden"
       >
-        <nav class="container-wide flex flex-col divide-y divide-white/10 py-2">
+        <nav class="container-wide flex flex-col gap-1 py-4">
           <RouterLink
             to="/"
-            class="py-4 font-mono text-[11px] uppercase tracking-[0.22em] transition"
-            :class="route.path === '/' ? 'text-white' : 'text-zinc-400 hover:text-white'"
+            class="rounded-xl px-4 py-3 text-sm font-medium transition"
+            :class="
+              route.path === '/'
+                ? 'bg-crimson-600/15 text-crimson-300'
+                : 'text-zinc-300 hover:bg-white/5'
+            "
           >
             Katalog Mobil
           </RouterLink>
           <RouterLink
             to="/admin"
-            class="py-4 font-mono text-[11px] uppercase tracking-[0.22em] transition"
-            :class="route.path.startsWith('/admin') ? 'text-white' : 'text-zinc-400 hover:text-white'"
+            class="rounded-xl px-4 py-3 text-sm font-medium transition"
+            :class="
+              route.path.startsWith('/admin')
+                ? 'bg-crimson-600/15 text-crimson-300'
+                : 'text-zinc-300 hover:bg-white/5'
+            "
           >
             Dashboard Admin
           </RouterLink>
-          <RouterLink to="/admin" class="btn-primary my-4 w-full">
+          <RouterLink to="/admin" class="btn-primary mt-2 w-full">
+            <LayoutDashboard :size="16" />
             Kelola Unit
-            <ArrowUpRight :size="14" />
           </RouterLink>
         </nav>
       </motion.div>

@@ -35,7 +35,7 @@ const config = {
     <div
       v-for="item in toast.items"
       :key="item.id"
-      class="card pointer-events-auto relative overflow-hidden bg-ink-900 p-4 ring-1"
+      class="card pointer-events-auto relative overflow-hidden bg-ink-900/95 p-4 shadow-2xl ring-1"
       :class="config[item.type]?.ring || config.info.ring"
     >
       <div class="flex items-start gap-3">

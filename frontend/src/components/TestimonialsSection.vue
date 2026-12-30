@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { motion } from 'motion-v'
-import { Star } from 'lucide-vue-next'
+import { Quote, Star } from 'lucide-vue-next'
 
 const ease: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
@@ -27,70 +27,58 @@ const testimonials = [
 </script>
 
 <template>
-  <section class="border-t border-white/10 py-20 sm:py-28">
-    <div class="container-wide">
-      <div class="mb-12 grid items-end gap-6 lg:grid-cols-12">
-        <motion.div
-          class="lg:col-span-7"
-          :initial="{ opacity: 0, y: 28 }"
-          :while-in-view="{ opacity: 1, y: 0 }"
-          :viewport="{ once: true, amount: 0.4 }"
-          :transition="{ duration: 0.7, ease }"
-        >
-          <span class="eyebrow">03 — Testimoni</span>
-          <h2 class="mt-5 font-display text-4xl leading-[0.95] text-white sm:text-5xl">
-            Cerita dari
-            <br />
-            <em class="italic text-zinc-400">pemilik mobil.</em>
-          </h2>
-        </motion.div>
-        <motion.p
-          class="text-sm leading-relaxed text-zinc-400 lg:col-span-5 lg:justify-self-end lg:text-right"
-          :initial="{ opacity: 0, y: 20 }"
-          :while-in-view="{ opacity: 1, y: 0 }"
-          :viewport="{ once: true, amount: 0.4 }"
-          :transition="{ duration: 0.7, delay: 0.1, ease }"
-        >
-          Cerita nyata dari pelanggan yang sudah menemukan mobil impiannya di AutoPrime.
-        </motion.p>
-      </div>
+  <section class="container-wide py-16 sm:py-20">
+    <motion.div
+      class="mx-auto max-w-2xl text-center"
+      :initial="{ opacity: 0, y: 26 }"
+      :while-in-view="{ opacity: 1, y: 0 }"
+      :viewport="{ once: true, amount: 0.5 }"
+      :transition="{ duration: 0.65, ease }"
+    >
+      <span class="eyebrow">Testimoni</span>
+      <h2 class="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Dipercaya banyak pemilik mobil
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+        Cerita nyata dari pelanggan yang sudah menemukan mobil impiannya di AutoPrime.
+      </p>
+    </motion.div>
 
-      <div class="grid border-t border-white/10 md:grid-cols-3">
-        <motion.figure
-          v-for="(testimonial, index) in testimonials"
-          :key="testimonial.name"
-          class="flex flex-col border-b border-white/10 pt-8 pb-8 md:border-b-0 md:px-8 md:first:pl-0 md:last:pr-0 md:[&:not(:first-child)]:border-l"
-          :initial="{ opacity: 0, y: 26 }"
-          :while-in-view="{ opacity: 1, y: 0 }"
-          :viewport="{ once: true, amount: 0.35 }"
-          :transition="{ duration: 0.6, delay: index * 0.1, ease }"
-        >
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-[10px] tracking-[0.2em] text-zinc-600">
-              {{ String(index + 1).padStart(2, '0') }}
-            </span>
-            <div class="flex gap-0.5">
-              <Star
-                v-for="n in 5"
-                :key="n"
-                :size="11"
-                class="fill-amber-500 text-amber-500"
-              />
-            </div>
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      <motion.figure
+        v-for="(testimonial, index) in testimonials"
+        :key="testimonial.name"
+        class="card group flex flex-col p-6 transition-colors duration-500 hover:border-crimson-500/25"
+        :initial="{ opacity: 0, y: 32 }"
+        :while-in-view="{ opacity: 1, y: 0 }"
+        :viewport="{ once: true, amount: 0.35 }"
+        :transition="{ duration: 0.6, delay: index * 0.1, ease }"
+        :while-hover="{ y: -8 }"
+      >
+        <div class="flex items-center justify-between">
+          <Quote
+            :size="26"
+            class="text-crimson-500/40 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"
+          />
+          <div class="flex gap-1">
+            <Star v-for="n in 5" :key="n" :size="14" class="fill-amber-400 text-amber-400" />
           </div>
-
-          <blockquote class="mt-5 flex-1 font-display text-[22px] leading-snug text-zinc-100">
-            &ldquo;{{ testimonial.text }}&rdquo;
-          </blockquote>
-
-          <figcaption class="mt-7">
-            <p class="text-sm font-medium text-white">{{ testimonial.name }}</p>
-            <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-500">
-              {{ testimonial.role }} · {{ testimonial.city }}
-            </p>
-          </figcaption>
-        </motion.figure>
-      </div>
+        </div>
+        <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-zinc-300">
+          &ldquo;{{ testimonial.text }}&rdquo;
+        </blockquote>
+        <figcaption class="mt-5 flex items-center gap-3 border-t border-white/[0.07] pt-4">
+          <span
+            class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-crimson-500 to-crimson-700 font-display text-sm font-bold text-white"
+          >
+            {{ testimonial.name.charAt(0) }}
+          </span>
+          <div>
+            <p class="text-sm font-semibold text-white">{{ testimonial.name }}</p>
+            <p class="text-xs text-zinc-500">{{ testimonial.role }} · {{ testimonial.city }}</p>
+          </div>
+        </figcaption>
+      </motion.figure>
     </div>
   </section>
 </template>

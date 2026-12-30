@@ -20,8 +20,8 @@ const overlayVariants = {
 }
 
 const panelVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 },
+  hidden: { opacity: 0, y: 24, scale: 0.94 },
+  visible: { opacity: 1, y: 0, scale: 1 },
 }
 
 const onKeydown = (event: KeyboardEvent): void => {
@@ -57,25 +57,25 @@ watch(
         exit="hidden"
         :transition="{ duration: 0.22 }"
       >
-        <div class="absolute inset-0 bg-black/80" @click="!loading && emit('cancel')" />
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-md" @click="!loading && emit('cancel')" />
         <motion.div
-          class="modal-panel card relative z-10 w-full max-w-md bg-ink-900 p-7"
+          class="modal-panel card relative z-10 w-full max-w-md bg-ink-900/95 p-6 shadow-2xl"
           :variants="panelVariants"
-          :transition="{ type: 'spring', stiffness: 340, damping: 26 }"
+          :transition="{ type: 'spring', stiffness: 340, damping: 24 }"
         >
-          <div class="flex items-start gap-5">
+          <div class="flex items-start gap-4">
             <span
-              class="flex h-11 w-11 shrink-0 items-center justify-center border border-red-500/30 text-red-400"
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-red-500/25 bg-red-500/10 text-red-400"
             >
-              <AlertTriangle :size="19" />
+              <AlertTriangle :size="20" />
             </span>
             <div class="min-w-0">
-              <h3 class="font-display text-2xl leading-tight text-white">{{ title }}</h3>
+              <h3 class="font-display text-lg font-semibold text-white">{{ title }}</h3>
               <p class="mt-2 text-sm leading-relaxed text-zinc-400">{{ message }}</p>
             </div>
           </div>
 
-          <div class="mt-8 flex justify-end gap-3">
+          <div class="mt-7 flex justify-end gap-3">
             <button type="button" class="btn-ghost" :disabled="loading" @click="emit('cancel')">
               {{ cancelLabel }}
             </button>

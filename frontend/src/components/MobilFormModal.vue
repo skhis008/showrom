@@ -240,18 +240,18 @@ const fieldClass = (key: string): string =>
         exit="hidden"
         :transition="{ duration: 0.25 }"
       >
-        <div class="absolute inset-0 bg-black/80" @click="!saving && emit('close')" />
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-md" @click="!saving && emit('close')" />
 
         <motion.div
-          class="modal-panel relative z-10 flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden border border-white/10 bg-ink-900"
+          class="modal-panel relative z-10 flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink-900/95 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)]"
           :variants="panelVariants"
           :transition="{ type: 'spring', stiffness: 280, damping: 26 }"
         >
           <div
-            class="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-5 sm:px-8"
+            class="flex items-center justify-between gap-4 border-b border-white/[0.07] bg-ink-900/95 px-6 py-4"
           >
             <div>
-              <h2 class="font-display text-2xl leading-tight text-white">
+              <h2 class="font-display text-lg font-semibold text-white">
                 {{ isEdit ? 'Edit Data Mobil' : 'Tambah Mobil Baru' }}
               </h2>
               <p class="mt-0.5 text-xs text-zinc-500">
@@ -264,7 +264,7 @@ const fieldClass = (key: string): string =>
             </div>
             <button
               type="button"
-              class="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 text-zinc-400 transition hover:bg-white hover:text-ink-950"
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition hover:bg-white/10 hover:text-white"
               aria-label="Tutup formulir"
               :disabled="saving"
               @click="emit('close')"
@@ -273,7 +273,7 @@ const fieldClass = (key: string): string =>
             </button>
           </div>
 
-          <form class="flex-1 overflow-y-auto px-6 py-6 sm:px-8" novalidate @submit.prevent="submit">
+          <form class="flex-1 overflow-y-auto px-6 py-5" novalidate @submit.prevent="submit">
             <div class="grid gap-4 sm:grid-cols-2">
               <div class="sm:col-span-2">
                 <label class="label" for="f-nama">Nama Mobil <span class="text-crimson-400">*</span></label>
@@ -358,7 +358,7 @@ const fieldClass = (key: string): string =>
                   </select>
                   <ChevronDown
                     :size="15"
-                    class="pointer-events-none absolute bottom-3 right-0 text-zinc-500"
+                    class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500"
                   />
                 </div>
                 <p v-if="errors.transmisi" class="mt-1.5 text-xs text-red-400">{{ errors.transmisi }}</p>
@@ -380,7 +380,7 @@ const fieldClass = (key: string): string =>
                   </select>
                   <ChevronDown
                     :size="15"
-                    class="pointer-events-none absolute bottom-3 right-0 text-zinc-500"
+                    class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500"
                   />
                 </div>
                 <p v-if="errors.bahan_bakar" class="mt-1.5 text-xs text-red-400">
@@ -402,7 +402,7 @@ const fieldClass = (key: string): string =>
                   </select>
                   <ChevronDown
                     :size="15"
-                    class="pointer-events-none absolute bottom-3 right-0 text-zinc-500"
+                    class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500"
                   />
                 </div>
                 <p v-if="errors.status" class="mt-1.5 text-xs text-red-400">{{ errors.status }}</p>
@@ -474,7 +474,7 @@ const fieldClass = (key: string): string =>
 
                 <div
                   v-if="previewUrl"
-                  class="mt-3 overflow-hidden border border-white/10 bg-ink-950"
+                  class="mt-3 overflow-hidden rounded-xl border border-white/10 bg-ink-950"
                 >
                   <img
                     :src="previewUrl"
@@ -506,7 +506,7 @@ const fieldClass = (key: string): string =>
           </form>
 
           <div
-            class="flex flex-col-reverse gap-3 border-t border-white/10 px-6 py-5 sm:flex-row sm:justify-end sm:px-8"
+            class="flex flex-col-reverse gap-3 border-t border-white/[0.07] bg-ink-950/40 px-6 py-4 sm:flex-row sm:justify-end"
           >
             <button type="button" class="btn-ghost" :disabled="saving" @click="emit('close')">
               Batal

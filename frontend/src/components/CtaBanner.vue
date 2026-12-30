@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { motion } from 'motion-v'
-import { ArrowRight, ArrowUpRight } from 'lucide-vue-next'
+import { ArrowRight, MessageCircle } from 'lucide-vue-next'
 
 const ease: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
@@ -10,76 +10,78 @@ const waLink =
 </script>
 
 <template>
-  <section class="py-8 sm:py-12">
-    <div class="container-wide">
+  <section class="container-wide py-8 sm:py-12">
+    <motion.div
+      class="relative overflow-hidden rounded-3xl border border-crimson-500/25 bg-gradient-to-br from-crimson-700/40 via-ink-900 to-ink-900 p-8 sm:p-12"
+      :initial="{ opacity: 0, y: 32, scale: 0.98 }"
+      :while-in-view="{ opacity: 1, y: 0, scale: 1 }"
+      :viewport="{ once: true, amount: 0.35 }"
+      :transition="{ duration: 0.7, ease }"
+    >
       <motion.div
-        class="section-ink relative overflow-hidden border border-white/15 bg-ink-950 px-6 py-16 shadow-[6px_6px_0_rgba(244,239,230,0.14)] sm:px-12 sm:py-20 lg:px-16"
-        :initial="{ opacity: 0, y: 32 }"
-        :while-in-view="{ opacity: 1, y: 0 }"
-        :viewport="{ once: true, amount: 0.35 }"
-        :transition="{ duration: 0.75, ease }"
+        class="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-crimson-600/30 blur-3xl"
+        :animate="{ opacity: [0.5, 0.9, 0.5], scale: [1, 1.15, 1] }"
+        :transition="{ duration: 6, repeat: Infinity, ease: 'easeInOut' }"
+      />
+      <motion.div
+        class="pointer-events-none absolute -bottom-24 left-1/4 h-56 w-56 rounded-full bg-crimson-800/30 blur-3xl"
+        :animate="{ opacity: [0.4, 0.8, 0.4], x: [0, 24, 0] }"
+        :transition="{ duration: 8, repeat: Infinity, ease: 'easeInOut' }"
+      />
+
+      <div
+        class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center"
       >
-        <div class="bg-grid pointer-events-none absolute inset-0 opacity-60" />
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-crimson-500" />
-
-        <div class="relative grid items-end gap-10 lg:grid-cols-12 lg:gap-12">
-          <motion.div
-            class="lg:col-span-8"
-            :initial="{ opacity: 0, x: -20 }"
-            :while-in-view="{ opacity: 1, x: 0 }"
-            :viewport="{ once: true, amount: 0.4 }"
-            :transition="{ duration: 0.65, delay: 0.1, ease }"
+        <motion.div
+          class="max-w-2xl"
+          :initial="{ opacity: 0, x: -20 }"
+          :while-in-view="{ opacity: 1, x: 0 }"
+          :viewport="{ once: true, amount: 0.4 }"
+          :transition="{ duration: 0.6, delay: 0.12, ease }"
+        >
+          <span class="eyebrow">Siap memulai?</span>
+          <h2
+            class="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl"
           >
-            <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500">
-              05 — Mulai
-            </span>
-            <h2
-              class="mt-5 font-display text-5xl leading-[0.9] text-white sm:text-6xl lg:text-7xl"
-            >
-              Mobil berikutnya
-              <br />
-              <em class="italic text-crimson-400">ada di garasi kami.</em>
-            </h2>
-          </motion.div>
+            Mobil berikutnya ada di garasi kami.
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+            Jelajahi ratusan unit terkurasi atau konsultasikan kebutuhan Anda dengan tim AutoPrime.
+            Gratis, tanpa komitmen.
+          </p>
+        </motion.div>
 
-          <motion.div
-            class="lg:col-span-4"
-            :initial="{ opacity: 0, x: 20 }"
-            :while-in-view="{ opacity: 1, x: 0 }"
-            :viewport="{ once: true, amount: 0.4 }"
-            :transition="{ duration: 0.65, delay: 0.2, ease }"
+        <motion.div
+          class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
+          :initial="{ opacity: 0, x: 20 }"
+          :while-in-view="{ opacity: 1, x: 0 }"
+          :viewport="{ once: true, amount: 0.4 }"
+          :transition="{ duration: 0.6, delay: 0.22, ease }"
+        >
+          <motion.a
+            href="#koleksi"
+            class="btn-primary"
+            :while-hover="{ scale: 1.05, y: -2 }"
+            :while-tap="{ scale: 0.96 }"
+            :transition="{ type: 'spring', stiffness: 400, damping: 22 }"
           >
-            <p class="text-sm leading-relaxed text-zinc-400">
-              Jelajahi ratusan unit terkurasi atau konsultasikan kebutuhan Anda dengan tim
-              AutoPrime. Gratis, tanpa komitmen.
-            </p>
-            <div class="mt-7 flex flex-col gap-3">
-              <motion.a
-                href="#koleksi"
-                class="btn-primary w-full"
-                :while-hover="{ x: 4 }"
-                :while-tap="{ scale: 0.98 }"
-                :transition="{ type: 'spring', stiffness: 400, damping: 24 }"
-              >
-                Jelajahi Katalog
-                <ArrowRight :size="15" />
-              </motion.a>
-              <motion.a
-                :href="waLink"
-                target="_blank"
-                rel="noopener"
-                class="btn-ghost w-full"
-                :while-hover="{ x: 4 }"
-                :while-tap="{ scale: 0.98 }"
-                :transition="{ type: 'spring', stiffness: 400, damping: 24 }"
-              >
-                Hubungi Sales
-                <ArrowUpRight :size="15" />
-              </motion.a>
-            </div>
-          </motion.div>
-        </div>
-      </motion.div>
-    </div>
+            Jelajahi Katalog
+            <ArrowRight :size="16" />
+          </motion.a>
+          <motion.a
+            :href="waLink"
+            target="_blank"
+            rel="noopener"
+            class="btn-ghost"
+            :while-hover="{ scale: 1.05, y: -2 }"
+            :while-tap="{ scale: 0.96 }"
+            :transition="{ type: 'spring', stiffness: 400, damping: 22 }"
+          >
+            <MessageCircle :size="16" />
+            Hubungi Sales
+          </motion.a>
+        </motion.div>
+      </div>
+    </motion.div>
   </section>
 </template>

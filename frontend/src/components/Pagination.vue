@@ -32,27 +32,27 @@ const go = (p: number | string): void => {
 </script>
 
 <template>
-  <nav v-if="totalPages > 1" class="flex items-center justify-center gap-1.5" aria-label="Paginasi">
+  <nav v-if="totalPages > 1" class="flex items-center justify-center gap-2" aria-label="Paginasi">
     <button
       type="button"
-      class="inline-flex h-9 w-9 items-center justify-center rounded-none border border-white/15 text-zinc-400 transition hover:border-white hover:text-white disabled:pointer-events-none disabled:opacity-30"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.08] disabled:pointer-events-none disabled:opacity-40"
       :disabled="page <= 1"
       aria-label="Halaman sebelumnya"
       @click="go(page - 1)"
     >
-      <ChevronLeft :size="16" />
+      <ChevronLeft :size="17" />
     </button>
 
     <template v-for="(item, index) in items" :key="`${item}-${index}`">
-      <span v-if="item === '...'" class="px-1 font-mono text-[11px] text-zinc-600">…</span>
+      <span v-if="item === '...'" class="px-1 text-sm text-zinc-500">…</span>
       <button
         v-else
         type="button"
-        class="inline-flex h-9 min-w-9 items-center justify-center rounded-none border px-2.5 font-mono text-[11px] transition"
+        class="inline-flex h-10 min-w-10 items-center justify-center rounded-xl border px-3 text-sm font-semibold transition"
         :class="
           item === page
-            ? 'border-white bg-white text-ink-950'
-            : 'border-white/15 text-zinc-400 hover:border-white hover:text-white'
+            ? 'border-crimson-500 bg-crimson-600 text-white shadow-[0_10px_26px_-10px_rgba(225,29,72,0.9)]'
+            : 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/20 hover:bg-white/[0.08]'
         "
         :aria-current="item === page ? 'page' : undefined"
         @click="go(item)"
@@ -63,12 +63,12 @@ const go = (p: number | string): void => {
 
     <button
       type="button"
-      class="inline-flex h-9 w-9 items-center justify-center rounded-none border border-white/15 text-zinc-400 transition hover:border-white hover:text-white disabled:pointer-events-none disabled:opacity-30"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-zinc-300 transition hover:border-white/20 hover:bg-white/[0.08] disabled:pointer-events-none disabled:opacity-40"
       :disabled="page >= totalPages"
       aria-label="Halaman berikutnya"
       @click="go(page + 1)"
     >
-      <ChevronRight :size="16" />
+      <ChevronRight :size="17" />
     </button>
   </nav>
 </template>
