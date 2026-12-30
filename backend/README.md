@@ -138,3 +138,12 @@ php artisan db:seed
 - MySQL + Eloquent ORM
 - Scramble (`dedoc/scramble`) — dokumentasi OpenAPI interaktif
 - Laravel Sanctum (tersedia untuk otentikasi API)
+
+## 👥 Kontributor
+
+- **Backend & API:** Naila Wika Nur A'ilah — [@wikanurailahnaila](https://github.com/wikanurailahnaila)
+- **Frontend:** [@skhis008](https://github.com/skhis008)
+
+> Backend ini diintegrasikan ke monorepo AutoPrime Showroom bersama frontend Vue 3.
+> Konfigurasi CORS (`config/cors.php`) dan migration perbaikan kolom nullable ditambahkan
+> agar API dapat diakses oleh frontend.
