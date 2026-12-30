@@ -2,18 +2,19 @@
 
 Monorepo aplikasi showroom mobil **AutoPrime Showroom**:
 
-- **Frontend:** Vue 3 + Vite + Tailwind CSS v4 + Vue Router + Pinia + Axios
 - **Backend:** Laravel 12 REST API (`/api/mobil`)
+- **Frontend:** Vue 3 + Vite + Tailwind CSS v4 + Vue Router + Pinia + Axios
 
 ## Fitur
 
-- **Katalog publik** — hero + pencarian + statistik, filter brand/status/transmisi/bahan bakar, sorting, grid kartu responsif, modal detail, pagination.
+- **Katalog publik** — hero dengan unit unggulan, pencarian, statistik, strip brand, filter brand/status/transmisi/bahan bakar, sorting, grid kartu responsif, modal detail, pagination.
 - **Dashboard admin** — statistik unit, tabel data, tambah/edit/hapus unit dengan validasi dan konfirmasi, toast notification.
+- **Konten pendukung** — keunggulan layanan, testimoni pelanggan, banner CTA.
 - **Desain** — dark premium dengan aksen crimson, animasi reveal & transisi halus, responsif mobile-first, bahasa Indonesia.
 
 ## Menjalankan dengan Docker (paling mudah)
 
-Prasyarat: Docker + Docker Compose.
+Prasyarat: Docker + Docker Compose. Jalankan dari root repo:
 
 ```bash
 docker compose up --build
@@ -45,15 +46,17 @@ API tersedia di `http://localhost:8000/api/mobil`, dokumentasi Scramble di `http
 ### Frontend
 
 ```bash
+cd frontend
 npm install
 npm run dev
 ```
 
-Default API: `http://localhost:8000/api` (atur lewat `VITE_API_BASE_URL` di `.env`).
+Default API: `http://localhost:8000/api` (atur lewat `VITE_API_BASE_URL` di `frontend/.env`).
 
 ## Build produksi frontend
 
 ```bash
+cd frontend
 npm run build
 ```
 
@@ -61,12 +64,20 @@ npm run build
 
 ```
 .
-├── src/           # Aplikasi Vue 3
-├── public/        # Aset statis
-├── backend/       # Laravel 12 API
-├── Dockerfile     # Image frontend (build + nginx)
-├── nginx.conf     # Konfigurasi nginx (SPA + proxy /api)
-└── docker-compose.yml
+├── backend/              # Laravel 12 API
+│   ├── app/
+│   ├── database/
+│   ├── Dockerfile
+│   └── ...
+├── frontend/             # Aplikasi Vue 3
+│   ├── src/
+│   ├── public/
+│   ├── Dockerfile
+│   ├── nginx.conf
+│   ├── vite.config.js
+│   └── ...
+├── docker-compose.yml
+└── .gitignore
 ```
 
 ## Kredit
