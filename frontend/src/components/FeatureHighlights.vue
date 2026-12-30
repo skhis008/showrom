@@ -29,50 +29,58 @@ const features = [
 </script>
 
 <template>
-  <section class="container-wide py-16 sm:py-20">
-    <motion.div
-      class="mx-auto max-w-2xl text-center"
-      :initial="{ opacity: 0, y: 26 }"
-      :while-in-view="{ opacity: 1, y: 0 }"
-      :viewport="{ once: true, amount: 0.5 }"
-      :transition="{ duration: 0.65, ease }"
-    >
-      <span class="eyebrow">Keunggulan</span>
-      <h2 class="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-        Kenapa memilih AutoPrime?
-      </h2>
-      <p class="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-        Kami menghadirkan pengalaman membeli mobil yang aman, transparan, dan bebas ribet dari awal
-        hingga serah terima.
-      </p>
-    </motion.div>
-
-    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <section class="border-t border-white/10 py-20 sm:py-28">
+    <div class="container-wide grid gap-12 lg:grid-cols-12 lg:gap-16">
       <motion.div
-        v-for="(feature, index) in features"
-        :key="feature.title"
-        class="card group relative overflow-hidden p-6 transition-colors duration-500 hover:border-crimson-500/30"
-        :initial="{ opacity: 0, y: 30, scale: 0.97 }"
-        :while-in-view="{ opacity: 1, y: 0, scale: 1 }"
-        :viewport="{ once: true, amount: 0.35 }"
-        :transition="{ duration: 0.6, delay: index * 0.09, ease }"
-        :while-hover="{ y: -8 }"
+        class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
+        :initial="{ opacity: 0, y: 28 }"
+        :while-in-view="{ opacity: 1, y: 0 }"
+        :viewport="{ once: true, amount: 0.4 }"
+        :transition="{ duration: 0.7, ease }"
       >
-        <div
-          class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-crimson-600/10 blur-2xl transition-all duration-500 group-hover:bg-crimson-600/25"
-        />
-        <motion.span
-          class="relative flex h-12 w-12 items-center justify-center rounded-xl border border-crimson-500/25 bg-crimson-600/10 text-crimson-300"
-          :while-hover="{ scale: 1.12, rotate: -6 }"
-          :transition="{ type: 'spring', stiffness: 320, damping: 16 }"
-        >
-          <component :is="feature.icon" :size="22" />
-        </motion.span>
-        <h3 class="relative mt-5 font-display text-base font-semibold text-white">
-          {{ feature.title }}
-        </h3>
-        <p class="relative mt-2 text-sm leading-relaxed text-zinc-400">{{ feature.desc }}</p>
+        <span class="eyebrow">02 — Keunggulan</span>
+        <h2 class="mt-5 font-display text-4xl leading-[0.95] text-white sm:text-5xl">
+          Standar showroom,
+          <br />
+          <em class="italic text-zinc-400">bukan sekadar jualan.</em>
+        </h2>
+        <p class="mt-6 max-w-md text-sm leading-relaxed text-zinc-400 sm:text-base">
+          Kami menghadirkan pengalaman membeli mobil yang aman, transparan, dan bebas ribet dari
+          awal hingga serah terima.
+        </p>
+        <div class="mt-10 flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
+          <span class="h-px w-10 bg-white/20" />
+          Sejak 2012
+        </div>
       </motion.div>
+
+      <div class="border-y border-white/10 lg:col-span-7">
+        <motion.div
+          v-for="(feature, index) in features"
+          :key="feature.title"
+          class="group grid grid-cols-[auto_1fr_auto] items-start gap-5 border-b border-white/10 py-7 last:border-b-0 sm:gap-8"
+          :initial="{ opacity: 0, y: 24 }"
+          :while-in-view="{ opacity: 1, y: 0 }"
+          :viewport="{ once: true, amount: 0.3 }"
+          :transition="{ duration: 0.6, delay: index * 0.08, ease }"
+          :while-hover="{ x: 8 }"
+        >
+          <span class="pt-1.5 font-mono text-[10px] tracking-[0.18em] text-zinc-500">
+            {{ String(index + 1).padStart(2, '0') }}
+          </span>
+          <div>
+            <h3 class="font-display text-2xl leading-tight text-white sm:text-[28px]">
+              {{ feature.title }}
+            </h3>
+            <p class="mt-2 max-w-lg text-sm leading-relaxed text-zinc-400">{{ feature.desc }}</p>
+          </div>
+          <span
+            class="flex h-10 w-10 shrink-0 items-center justify-center border border-white/10 text-zinc-500 transition-colors duration-300 group-hover:border-crimson-500/50 group-hover:text-crimson-400"
+          >
+            <component :is="feature.icon" :size="17" />
+          </span>
+        </motion.div>
+      </div>
     </div>
   </section>
 </template>

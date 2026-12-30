@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { AnimatePresence, motion } from 'motion-v'
-import { ChevronDown, HelpCircle } from 'lucide-vue-next'
+import { Plus } from 'lucide-vue-next'
 
 const faqs = [
   {
@@ -34,61 +34,73 @@ const toggle = (index: number): void => {
 </script>
 
 <template>
-  <section class="container-wide py-16 sm:py-20">
-    <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+  <section class="border-t border-white/10 py-20 sm:py-28">
+    <div class="container-wide grid gap-12 lg:grid-cols-12 lg:gap-16">
       <motion.div
+        class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
         :initial="{ opacity: 0, y: 28 }"
         :while-in-view="{ opacity: 1, y: 0 }"
         :viewport="{ once: true, amount: 0.4 }"
-        :transition="{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }"
-        class="lg:sticky lg:top-28 lg:self-start"
+        :transition="{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }"
       >
-        <span class="eyebrow">
-          <HelpCircle :size="13" />
-          Tanya Jawab
-        </span>
-        <h2 class="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-          Masih ragu sebelum datang ke showroom?
+        <span class="eyebrow">04 — Tanya Jawab</span>
+        <h2 class="mt-5 max-w-md font-display text-4xl leading-[0.95] text-white sm:text-5xl">
+          Masih ragu
+          <br />
+          <em class="italic text-zinc-400">sebelum datang?</em>
         </h2>
-        <p class="mt-3 max-w-md text-sm leading-relaxed text-zinc-400 sm:text-base">
+        <p class="mt-6 max-w-md text-sm leading-relaxed text-zinc-400 sm:text-base">
           Kami rangkum pertanyaan yang paling sering diajukan calon pembeli. Butuh jawaban lebih
           spesifik? Tim AutoPrime siap membantu.
         </p>
         <div
-          class="mt-6 inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs text-zinc-400"
+          class="mt-10 flex max-w-xs items-center gap-3 border-t border-white/10 pt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400"
         >
-          <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          </span>
           Rata-rata dibalas dalam 5 menit
         </div>
       </motion.div>
 
-      <div class="flex flex-col gap-3">
+      <div class="border-t border-white/10 lg:col-span-7">
         <motion.div
           v-for="(item, index) in faqs"
           :key="item.q"
-          :initial="{ opacity: 0, y: 22 }"
+          :initial="{ opacity: 0, y: 20 }"
           :while-in-view="{ opacity: 1, y: 0 }"
           :viewport="{ once: true, amount: 0.3 }"
           :transition="{ duration: 0.55, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }"
-          class="card overflow-hidden"
-          :class="openIndex === index ? 'border-crimson-500/30' : ''"
+          class="border-b border-white/10"
         >
           <button
             type="button"
-            class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
+            class="group flex w-full items-start justify-between gap-6 py-6 text-left"
             :aria-expanded="openIndex === index"
             @click="toggle(index)"
           >
-            <span class="font-display text-sm font-semibold text-white sm:text-base">
-              {{ item.q }}
+            <span class="flex min-w-0 gap-4 sm:gap-6">
+              <span class="pt-1.5 font-mono text-[10px] tracking-[0.18em] text-zinc-600">
+                {{ String(index + 1).padStart(2, '0') }}
+              </span>
+              <span
+                class="font-display text-xl leading-snug text-white transition-colors duration-300 group-hover:text-crimson-300 sm:text-2xl"
+              >
+                {{ item.q }}
+              </span>
             </span>
-            <motion.span
-              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-300"
-              :animate="{ rotate: openIndex === index ? 180 : 0 }"
-              :transition="{ type: 'spring', stiffness: 300, damping: 24 }"
+            <span
+              class="mt-1 flex h-7 w-7 shrink-0 items-center justify-center border border-white/15 text-zinc-400"
             >
-              <ChevronDown :size="16" />
-            </motion.span>
+              <motion.span
+                class="inline-flex"
+                :animate="{ rotate: openIndex === index ? 45 : 0 }"
+                :transition="{ type: 'spring', stiffness: 300, damping: 24 }"
+              >
+                <Plus :size="15" />
+              </motion.span>
+            </span>
           </button>
           <AnimatePresence :initial="false">
             <motion.div
@@ -99,7 +111,9 @@ const toggle = (index: number): void => {
               :transition="{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }"
               class="overflow-hidden"
             >
-              <p class="px-5 pb-5 text-sm leading-relaxed text-zinc-400 sm:px-6">{{ item.a }}</p>
+              <p class="max-w-xl pb-7 text-sm leading-relaxed text-zinc-400 sm:pl-[3.25rem]">
+                {{ item.a }}
+              </p>
             </motion.div>
           </AnimatePresence>
         </motion.div>

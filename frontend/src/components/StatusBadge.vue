@@ -11,22 +11,19 @@ const isAvailable = computed(() => props.status === 'tersedia')
 
 <template>
   <span
-    class="inline-flex items-center gap-1.5 rounded-full border font-semibold backdrop-blur-md"
-    :class="[
-      isAvailable
-        ? 'border-emerald-400/30 bg-emerald-500/15 text-emerald-300'
-        : 'border-red-400/30 bg-red-500/15 text-red-300',
-      size === 'sm' ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs',
-    ]"
+    class="inline-flex items-center gap-2 bg-ink-950/70 px-2 py-1 font-mono font-medium uppercase tracking-[0.18em] text-white backdrop-blur-sm"
+    :class="size === 'sm' ? 'text-[9px]' : 'text-[10px]'"
   >
-    <span
-      class="h-1.5 w-1.5 rounded-full"
-      :class="
-        isAvailable
-          ? 'bg-emerald-400 shadow-[0_0_8px_2px_rgba(52,211,153,0.6)]'
-          : 'bg-red-400 shadow-[0_0_8px_2px_rgba(248,113,113,0.6)]'
-      "
-    />
+    <span class="relative flex h-1.5 w-1.5">
+      <span
+        v-if="isAvailable"
+        class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"
+      />
+      <span
+        class="relative inline-flex h-1.5 w-1.5 rounded-full"
+        :class="isAvailable ? 'bg-emerald-400' : 'bg-crimson-500'"
+      />
+    </span>
     {{ isAvailable ? 'Tersedia' : 'Terjual' }}
   </span>
 </template>

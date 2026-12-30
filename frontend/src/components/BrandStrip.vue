@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { motion } from 'motion-v'
-import { CarFront } from 'lucide-vue-next'
 import { useMobilStore } from '../stores/mobil'
 
 const store = useMobilStore()
 
 const brandCounts = computed(() => {
-  const map = new Map()
+  const map = new Map<string, number>()
   for (const mobil of store.items) {
     if (!mobil.brand) continue
     map.set(mobil.brand, (map.get(mobil.brand) || 0) + 1)
@@ -19,40 +18,32 @@ const brandCounts = computed(() => {
 </script>
 
 <template>
-  <section v-if="brandCounts.length" class="container-wide">
+  <section v-if="brandCounts.length" class="border-b border-white/10">
     <motion.div
-      :initial="{ opacity: 0, y: 24 }"
-      :while-in-view="{ opacity: 1, y: 0 }"
+      :initial="{ opacity: 0 }"
+      :while-in-view="{ opacity: 1 }"
       :viewport="{ once: true, amount: 0.4 }"
-      :transition="{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }"
-      class="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6"
+      :transition="{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }"
+      class="container-wide flex items-center gap-6 py-5 sm:gap-10"
     >
-      <div class="shrink-0 sm:border-r sm:border-white/[0.07] sm:pr-6">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-500">
-          Brand tersedia
-        </p>
-        <p class="mt-1 font-display text-sm font-semibold text-white">
-          {{ brandCounts.length }} merek terpercaya
-        </p>
-      </div>
+      <p class="shrink-0 font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500">
+        Merek
+        <span class="ml-1 text-zinc-600">/ {{ String(brandCounts.length).padStart(2, '0') }}</span>
+      </p>
 
       <div class="marquee relative min-w-0 flex-1 overflow-hidden">
-        <div class="marquee-track flex w-max items-center gap-2.5 py-1">
+        <div class="marquee-track flex w-max items-center">
           <template v-for="pass in 2" :key="pass">
-            <span
-              v-for="brand in brandCounts"
-              :key="`${pass}-${brand.name}`"
-              :aria-hidden="pass === 2"
-              class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 text-sm text-zinc-300 transition-all duration-300 hover:border-crimson-500/40 hover:bg-crimson-600/10 hover:text-white"
-            >
-              <CarFront :size="14" class="text-crimson-400" />
-              <span class="font-medium">{{ brand.name }}</span>
+            <template v-for="brand in brandCounts" :key="`${pass}-${brand.name}`">
               <span
-                class="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-semibold text-zinc-400"
+                :aria-hidden="pass === 2"
+                class="inline-flex shrink-0 items-baseline gap-1.5 px-5 transition-colors duration-300 hover:text-white"
               >
-                {{ brand.count }}
+                <span class="font-display text-2xl text-zinc-300">{{ brand.name }}</span>
+                <sup class="font-mono text-[9px] tracking-wide text-zinc-600">{{ brand.count }}</sup>
               </span>
-            </span>
+              <span aria-hidden="true" class="font-display text-xl text-zinc-700">/</span>
+            </template>
           </template>
         </div>
       </div>
@@ -62,11 +53,11 @@ const brandCounts = computed(() => {
 
 <style scoped>
 .marquee {
-  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
 
 .marquee-track {
-  animation: brandMarquee 30s linear infinite;
+  animation: brandMarquee 38s linear infinite;
 }
 
 .marquee:hover .marquee-track {
