@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { motion } from 'motion-v'
 import { ArrowUpRight, CalendarDays, Cog, Fuel, Gauge, ImageOff } from 'lucide-vue-next'
 import { formatKm, formatRupiah } from '../utils/format'
 import StatusBadge from './StatusBadge.vue'
@@ -22,11 +23,14 @@ watch(
 </script>
 
 <template>
-  <article
-    class="card group relative cursor-pointer overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-white/15 hover:shadow-[0_30px_60px_-30px_rgba(225,29,72,0.45)]"
+  <motion.article
+    class="card group relative cursor-pointer overflow-hidden transition-shadow duration-500 hover:border-white/15 hover:shadow-[0_30px_60px_-30px_rgba(225,29,72,0.45)]"
     tabindex="0"
     role="button"
     :aria-label="`Lihat detail ${mobil.nama}`"
+    :while-hover="{ y: -8 }"
+    :while-tap="{ scale: 0.985 }"
+    :transition="{ type: 'spring', stiffness: 320, damping: 24 }"
     @click="emit('select', mobil)"
     @keydown.enter.prevent="emit('select', mobil)"
     @keydown.space.prevent="emit('select', mobil)"
@@ -49,6 +53,9 @@ watch(
       </div>
 
       <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/20 to-transparent" />
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-crimson-600/15 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+      />
 
       <div class="absolute left-3 top-3">
         <StatusBadge :status="mobil.status" />
@@ -106,5 +113,5 @@ watch(
         </div>
       </div>
     </div>
-  </article>
+  </motion.article>
 </template>

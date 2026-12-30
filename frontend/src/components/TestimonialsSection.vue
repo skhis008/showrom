@@ -1,5 +1,8 @@
 <script setup>
+import { motion } from 'motion-v'
 import { Quote, Star } from 'lucide-vue-next'
+
+const ease = [0.16, 1, 0.3, 1]
 
 const testimonials = [
   {
@@ -25,7 +28,13 @@ const testimonials = [
 
 <template>
   <section class="container-wide py-16 sm:py-20">
-    <div v-reveal class="mx-auto max-w-2xl text-center">
+    <motion.div
+      class="mx-auto max-w-2xl text-center"
+      :initial="{ opacity: 0, y: 26 }"
+      :while-in-view="{ opacity: 1, y: 0 }"
+      :viewport="{ once: true, amount: 0.5 }"
+      :transition="{ duration: 0.65, ease }"
+    >
       <span class="eyebrow">Testimoni</span>
       <h2 class="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
         Dipercaya banyak pemilik mobil
@@ -33,17 +42,24 @@ const testimonials = [
       <p class="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
         Cerita nyata dari pelanggan yang sudah menemukan mobil impiannya di AutoPrime.
       </p>
-    </div>
+    </motion.div>
 
     <div class="mt-10 grid gap-4 md:grid-cols-3">
-      <figure
+      <motion.figure
         v-for="(testimonial, index) in testimonials"
         :key="testimonial.name"
-        v-reveal="{ delay: index * 100 }"
-        class="card flex flex-col p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-crimson-500/25"
+        class="card group flex flex-col p-6 transition-colors duration-500 hover:border-crimson-500/25"
+        :initial="{ opacity: 0, y: 32 }"
+        :while-in-view="{ opacity: 1, y: 0 }"
+        :viewport="{ once: true, amount: 0.35 }"
+        :transition="{ duration: 0.6, delay: index * 0.1, ease }"
+        :while-hover="{ y: -8 }"
       >
         <div class="flex items-center justify-between">
-          <Quote :size="26" class="text-crimson-500/40" />
+          <Quote
+            :size="26"
+            class="text-crimson-500/40 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"
+          />
           <div class="flex gap-1">
             <Star v-for="n in 5" :key="n" :size="14" class="fill-amber-400 text-amber-400" />
           </div>
@@ -62,7 +78,7 @@ const testimonials = [
             <p class="text-xs text-zinc-500">{{ testimonial.role }} · {{ testimonial.city }}</p>
           </div>
         </figcaption>
-      </figure>
+      </motion.figure>
     </div>
   </section>
 </template>
