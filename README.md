@@ -82,24 +82,3 @@ npm run build       # typecheck + vite build
 ├── docker-compose.yml
 └── .gitignore
 ```
-
-## Kontributor
-
-<table>
-  <tr>
-    <td align="center" width="160">
-      <a href="https://github.com/wikanurailahnaila">
-        <img src="https://github.com/wikanurailahnaila.png?size=120" width="96" alt="Naila Wika Nur A'ilah" /><br />
-        <b>Naila Wika Nur A'ilah</b>
-      </a><br />
-      Backend &amp; API
-    </td>
-    <td align="center" width="160">
-      <a href="https://github.com/skhis008">
-        <img src="https://github.com/skhis008.png?size=120" width="96" alt="skhis008" /><br />
-        <b>skhis008</b>
-      </a><br />
-      Frontend &amp; integrasi
-    </td>
-  </tr>
-</table>
