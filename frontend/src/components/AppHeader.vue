@@ -47,7 +47,7 @@ const linkClass = (active: boolean): string =>
   >
     <div
       v-if="!scrolled"
-      class="hidden bg-crimson-500 px-6 py-1.5 text-center font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#faf7ee] sm:block"
+      class="hidden bg-crimson-500 px-6 py-1.5 text-center font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-white sm:block"
     >
       Katalog Edisi 2026 — 100 Unit Terkurasi — Jakarta
     </div>

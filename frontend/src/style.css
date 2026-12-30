@@ -5,49 +5,47 @@
   --font-display: "Archivo Variable", "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* Kertas & tinta (tema katalog cetak) */
-  --color-ink-950: #f3efe4;
-  --color-ink-900: #faf7ee;
-  --color-ink-850: #efe9db;
-  --color-ink-800: #e5dece;
-  --color-ink-700: #d6cebb;
-  --color-ink-600: #b8ae99;
-  --color-ink-500: #8d8472;
+  /* Warm-black showroom */
+  --color-ink-950: #080807;
+  --color-ink-900: #0d0c0a;
+  --color-ink-850: #11100d;
+  --color-ink-800: #171511;
+  --color-ink-700: #211e18;
+  --color-ink-600: #2f2b23;
+  --color-ink-500: #474136;
 
-  /* Aksen cobalt */
-  --color-crimson-300: #8096ff;
-  --color-crimson-400: #2f4dff;
-  --color-crimson-500: #1d3fe0;
-  --color-crimson-600: #1732b8;
-  --color-crimson-700: #11268c;
-  --color-crimson-800: #0b1a63;
+  /* Aksen merah balap */
+  --color-crimson-300: #ff8b80;
+  --color-crimson-400: #ff574b;
+  --color-crimson-500: #ff2e24;
+  --color-crimson-600: #e10600;
+  --color-crimson-700: #b30500;
+  --color-crimson-800: #7a0400;
 
-  /* Skala tinta */
-  --color-zinc-100: #16150f;
-  --color-zinc-200: #24221a;
-  --color-zinc-300: #3c392e;
-  --color-zinc-400: #5f5a4c;
-  --color-zinc-500: #7d7767;
-  --color-zinc-600: #9b9483;
-  --color-zinc-700: #b9b2a2;
-  --color-zinc-800: #d8d1c1;
-  --color-zinc-900: #ece6d8;
+  /* Teks terang di atas gelap */
+  --color-zinc-100: #f4efe6;
+  --color-zinc-200: #e6e0d6;
+  --color-zinc-300: #cfc8bc;
+  --color-zinc-400: #a59d90;
+  --color-zinc-500: #7b7367;
+  --color-zinc-600: #5a5348;
+  --color-zinc-700: #3f3a32;
+  --color-zinc-800: #2a2620;
+  --color-zinc-900: #1a1814;
 
-  /* Status di atas kertas */
-  --color-emerald-300: #1c9c63;
-  --color-emerald-400: #0f8a52;
-  --color-emerald-500: #0b7343;
-  --color-red-300: #c2413a;
-  --color-red-400: #b3261e;
-  --color-red-500: #d63a2f;
-  --color-red-600: #b91c1c;
-  --color-red-700: #991b1b;
-  --color-amber-400: #b45309;
-  --color-amber-500: #b45309;
-  --color-sky-400: #1d6fd8;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-red-300: #fca5a5;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-sky-400: #38bdf8;
 
-  /* Teks "putih" di aplikasi ini = tinta */
-  --color-white: #16150f;
+  --color-white: #f4efe6;
 
   --animate-shimmer: shimmer 1.8s linear infinite;
   --animate-spin-slow: spin 1s linear infinite;
@@ -89,17 +87,17 @@
 
   body {
     @apply bg-ink-950 font-sans text-zinc-200 antialiased;
-    background-color: #f3efe4;
+    background-color: #080807;
     font-feature-settings: "ss01" 1, "cv05" 1;
   }
 
   ::selection {
-    @apply bg-crimson-500 text-[#faf7ee];
+    @apply bg-crimson-600 text-white;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #b8ae99 transparent;
+    scrollbar-color: #2f2b23 transparent;
   }
 
   *::-webkit-scrollbar {
@@ -122,37 +120,37 @@
   }
 
   .card {
-    @apply rounded-none border border-white/15 bg-ink-900;
-    box-shadow: 4px 4px 0 rgba(22, 21, 15, 0.08);
+    @apply rounded-none border border-white/10 bg-ink-900;
+    box-shadow: 4px 4px 0 rgba(244, 239, 230, 0.08);
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-none border border-white bg-crimson-500 px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#faf7ee] transition-all duration-200 hover:bg-white hover:text-ink-950 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson-400 active:translate-x-0.5 active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-50;
-    box-shadow: 4px 4px 0 #16150f;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-none border border-white bg-crimson-500 px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-all duration-200 hover:bg-white hover:text-ink-950 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson-400 active:translate-x-0.5 active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-50;
+    box-shadow: 4px 4px 0 rgba(244, 239, 230, 0.85);
   }
 
   .btn-primary:hover {
-    box-shadow: 2px 2px 0 #16150f;
+    box-shadow: 2px 2px 0 rgba(244, 239, 230, 0.85);
     transform: translate(2px, 2px);
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-none border border-white bg-ink-900 px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-all duration-200 hover:bg-white hover:text-ink-950 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson-400 active:translate-x-0.5 active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-40;
-    box-shadow: 4px 4px 0 rgba(22, 21, 15, 0.18);
+    @apply inline-flex items-center justify-center gap-2.5 rounded-none border border-white/25 bg-ink-900 px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-all duration-200 hover:border-white hover:bg-white hover:text-ink-950 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson-400 active:translate-x-0.5 active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-40;
+    box-shadow: 4px 4px 0 rgba(244, 239, 230, 0.14);
   }
 
   .btn-ghost:hover {
-    box-shadow: 2px 2px 0 rgba(22, 21, 15, 0.18);
+    box-shadow: 2px 2px 0 rgba(244, 239, 230, 0.14);
     transform: translate(2px, 2px);
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-none border border-white bg-red-700 px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#faf7ee] transition-all duration-200 hover:bg-white hover:text-ink-950 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 active:translate-x-0.5 active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-50;
-    box-shadow: 4px 4px 0 #16150f;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-none border border-white bg-red-700 px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-all duration-200 hover:bg-white hover:text-ink-950 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 active:translate-x-0.5 active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-50;
+    box-shadow: 4px 4px 0 rgba(244, 239, 230, 0.85);
   }
 
   .btn-danger:hover {
-    box-shadow: 2px 2px 0 #16150f;
+    box-shadow: 2px 2px 0 rgba(244, 239, 230, 0.85);
     transform: translate(2px, 2px);
   }
 
@@ -202,7 +200,7 @@
   .bg-grid {
     background-image: linear-gradient(
       to right,
-      rgba(22, 21, 15, 0.06) 1px,
+      rgba(244, 239, 230, 0.05) 1px,
       transparent 1px
     );
     background-size: 25% 100%;
@@ -215,9 +213,9 @@
   .shimmer {
     background: linear-gradient(
       90deg,
-      rgba(22, 21, 15, 0.04) 0%,
-      rgba(22, 21, 15, 0.09) 50%,
-      rgba(22, 21, 15, 0.04) 100%
+      rgba(244, 239, 230, 0.03) 0%,
+      rgba(244, 239, 230, 0.08) 50%,
+      rgba(244, 239, 230, 0.03) 100%
     );
     background-size: 200% 100%;
     animation: shimmer 1.8s linear infinite;
@@ -238,49 +236,9 @@
 }
 
 
-/* Tema tinta gelap untuk section kontras (penggabungan 2 tema) */
+/* Section kontras: sedikit lebih gelap dari latar utama */
 .section-ink {
-  --color-ink-950: #0b0a09;
-  --color-ink-900: #11100d;
-  --color-ink-850: #161511;
-  --color-ink-800: #1c1a15;
-  --color-ink-700: #24211b;
-  --color-ink-600: #2f2b23;
-  --color-ink-500: #474136;
-
-  --color-zinc-100: #f4efe6;
-  --color-zinc-200: #e6e0d6;
-  --color-zinc-300: #cfc8bc;
-  --color-zinc-400: #a59d90;
-  --color-zinc-500: #7b7367;
-  --color-zinc-600: #5a5348;
-  --color-zinc-700: #3f3a32;
-  --color-zinc-800: #2a2620;
-  --color-zinc-900: #1a1814;
-
-  --color-crimson-300: #9db0ff;
-  --color-crimson-400: #6b84ff;
-  --color-crimson-500: #4a67ff;
-  --color-crimson-600: #2f4dff;
-  --color-crimson-700: #1d3fe0;
-  --color-crimson-800: #1732b8;
-
-  --color-emerald-400: #34d399;
-  --color-emerald-500: #10b981;
-  --color-red-400: #f87171;
-  --color-red-500: #ef4444;
-  --color-amber-400: #fbbf24;
-
-  --color-white: #f4efe6;
-  background-color: var(--color-ink-950);
-}
-
-.section-ink .bg-grid {
-  background-image: linear-gradient(
-    to right,
-    rgba(244, 239, 230, 0.07) 1px,
-    transparent 1px
-  );
+  background-color: #080807;
 }
 
 .section-ink .bg-noise {

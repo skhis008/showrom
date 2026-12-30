@@ -154,7 +154,7 @@ const emptyActionLabel = computed<string>(() =>
             </motion.p>
 
             <motion.form
-              class="mt-8 flex max-w-lg items-center gap-3 border border-white/25 bg-ink-900 px-4 py-2.5 shadow-[4px_4px_0_rgba(22,21,15,0.12)] transition-colors focus-within:border-crimson-500"
+              class="mt-8 flex max-w-lg items-center gap-3 border border-white/25 bg-ink-900 px-4 py-2.5 shadow-[4px_4px_0_rgba(244,239,230,0.12)] transition-colors focus-within:border-crimson-500"
               role="search"
               :initial="{ opacity: 0, y: 20 }"
               :animate="{ opacity: 1, y: 0 }"
@@ -250,10 +250,10 @@ const emptyActionLabel = computed<string>(() =>
             :transition="{ duration: 0.85, delay: 0.2, ease }"
           >
             <div
-              class="relative border border-white/15 bg-ink-900 p-2.5 shadow-[7px_7px_0_#16150f]"
+              class="relative border border-white/15 bg-ink-900 p-2.5 shadow-[7px_7px_0_rgba(244,239,230,0.85)]"
             >
               <span
-                class="absolute -right-3 -top-3 z-10 rotate-[4deg] border border-white bg-crimson-500 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#faf7ee] shadow-[3px_3px_0_#16150f]"
+                class="absolute -right-3 -top-3 z-10 rotate-[4deg] border border-white bg-crimson-500 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#faf7ee] shadow-[3px_3px_0_rgba(244,239,230,0.85)]"
               >
                 Edisi 2026
               </span>
@@ -334,7 +334,7 @@ const emptyActionLabel = computed<string>(() =>
                 class="relative h-16 w-24 shrink-0 overflow-hidden border bg-ink-900 p-1 transition-all"
                 :class="
                   i === heroIndex
-                    ? 'border-crimson-500 shadow-[3px_3px_0_#16150f]'
+                    ? 'border-crimson-500 shadow-[3px_3px_0_rgba(244,239,230,0.85)]'
                     : 'border-white/15 opacity-70 hover:opacity-100'
                 "
                 :aria-label="`Tampilkan ${slide.label}`"

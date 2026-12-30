@@ -35,7 +35,7 @@ watch(
     @keydown.enter.prevent="emit('select', mobil)"
     @keydown.space.prevent="emit('select', mobil)"
   >
-    <div class="relative aspect-[4/3] overflow-hidden border border-white/15 bg-ink-850 shadow-[4px_4px_0_rgba(22,21,15,0.12)]">
+    <div class="relative aspect-[4/3] overflow-hidden border border-white/15 bg-ink-850 shadow-[4px_4px_0_rgba(244,239,230,0.12)]">
       <img
         v-if="showImage"
         :src="mobil.foto"
