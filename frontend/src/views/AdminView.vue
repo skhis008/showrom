@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { motion } from 'motion-v'
 import {
   AlertTriangle,
   CarFront,
@@ -120,7 +121,11 @@ const onAdminPageChange = (page) => {
 <template>
   <div class="container-wide pb-10 pt-28 sm:pt-32">
     <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-      <div v-reveal>
+      <motion.div
+        :initial="{ opacity: 0, y: 20 }"
+        :animate="{ opacity: 1, y: 0 }"
+        :transition="{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }"
+      >
         <span class="eyebrow">Panel Admin</span>
         <h1 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
           Dashboard Admin
@@ -129,27 +134,45 @@ const onAdminPageChange = (page) => {
           Kelola seluruh unit mobil AutoPrime Showroom — tambah, perbarui, dan hapus data dengan
           cepat.
         </p>
-      </div>
+      </motion.div>
 
-      <div v-reveal="80" class="flex flex-wrap items-center gap-3">
-        <button
+      <motion.div
+        class="flex flex-wrap items-center gap-3"
+        :initial="{ opacity: 0, y: 20 }"
+        :animate="{ opacity: 1, y: 0 }"
+        :transition="{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }"
+      >
+        <motion.button
           type="button"
           class="btn-ghost"
           :disabled="store.loading"
+          :while-hover="{ scale: 1.04 }"
+          :while-tap="{ scale: 0.96 }"
           @click="store.fetchMobils(true)"
         >
           <RefreshCw :size="16" :class="store.loading ? 'animate-spin' : ''" />
           Muat Ulang
-        </button>
-        <button type="button" class="btn-primary" @click="openCreate">
+        </motion.button>
+        <motion.button
+          type="button"
+          class="btn-primary"
+          :while-hover="{ scale: 1.05, y: -2 }"
+          :while-tap="{ scale: 0.96 }"
+          @click="openCreate"
+        >
           <Plus :size="17" />
           Tambah Mobil
-        </button>
-      </div>
+        </motion.button>
+      </motion.div>
     </div>
 
     <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <div v-reveal="60">
+      <motion.div
+        :initial="{ opacity: 0, y: 24, scale: 0.97 }"
+        :while-in-view="{ opacity: 1, y: 0, scale: 1 }"
+        :viewport="{ once: true, amount: 0.4 }"
+        :transition="{ duration: 0.5, delay: 0.05, ease: [0.16, 1, 0.3, 1] }"
+      >
         <StatCard
           label="Total Unit"
           :value="store.stats.total"
@@ -157,8 +180,13 @@ const onAdminPageChange = (page) => {
           :icon="CarFront"
           tone="crimson"
         />
-      </div>
-      <div v-reveal="130">
+      </motion.div>
+      <motion.div
+        :initial="{ opacity: 0, y: 24, scale: 0.97 }"
+        :while-in-view="{ opacity: 1, y: 0, scale: 1 }"
+        :viewport="{ once: true, amount: 0.4 }"
+        :transition="{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }"
+      >
         <StatCard
           label="Tersedia"
           :value="store.stats.tersedia"
@@ -166,8 +194,13 @@ const onAdminPageChange = (page) => {
           :icon="CircleCheck"
           tone="emerald"
         />
-      </div>
-      <div v-reveal="200">
+      </motion.div>
+      <motion.div
+        :initial="{ opacity: 0, y: 24, scale: 0.97 }"
+        :while-in-view="{ opacity: 1, y: 0, scale: 1 }"
+        :viewport="{ once: true, amount: 0.4 }"
+        :transition="{ duration: 0.5, delay: 0.19, ease: [0.16, 1, 0.3, 1] }"
+      >
         <StatCard
           label="Terjual"
           :value="store.stats.sold"
@@ -175,8 +208,13 @@ const onAdminPageChange = (page) => {
           :icon="CircleX"
           tone="red"
         />
-      </div>
-      <div v-reveal="270">
+      </motion.div>
+      <motion.div
+        :initial="{ opacity: 0, y: 24, scale: 0.97 }"
+        :while-in-view="{ opacity: 1, y: 0, scale: 1 }"
+        :viewport="{ once: true, amount: 0.4 }"
+        :transition="{ duration: 0.5, delay: 0.26, ease: [0.16, 1, 0.3, 1] }"
+      >
         <StatCard
           label="Nilai Inventaris"
           :value="formatCompactRupiah(store.stats.nilaiInventaris)"
@@ -184,10 +222,17 @@ const onAdminPageChange = (page) => {
           :icon="Wallet"
           tone="amber"
         />
-      </div>
+      </motion.div>
     </div>
 
-    <div ref="tableEl" v-reveal="120" class="card mt-6 scroll-mt-24 overflow-hidden">
+    <motion.div
+      ref="tableEl"
+      class="card mt-6 scroll-mt-24 overflow-hidden"
+      :initial="{ opacity: 0, y: 26 }"
+      :while-in-view="{ opacity: 1, y: 0 }"
+      :viewport="{ once: true, amount: 0.2 }"
+      :transition="{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }"
+    >
       <div
         class="flex flex-col gap-3 border-b border-white/[0.07] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
       >
@@ -283,10 +328,13 @@ const onAdminPageChange = (page) => {
             </tr>
           </thead>
           <tbody class="divide-y divide-white/[0.05]">
-            <tr
-              v-for="mobil in store.adminPaged"
+            <motion.tr
+              v-for="(mobil, index) in store.adminPaged"
               :key="mobil.id"
               class="transition-colors duration-200 hover:bg-white/[0.025]"
+              :initial="{ opacity: 0, y: 10 }"
+              :animate="{ opacity: 1, y: 0 }"
+              :transition="{ duration: 0.35, delay: Math.min(index, 12) * 0.025, ease: [0.16, 1, 0.3, 1] }"
             >
               <td class="px-5 py-3.5">
                 <div class="flex items-center gap-3">
@@ -357,7 +405,7 @@ const onAdminPageChange = (page) => {
                   </button>
                 </div>
               </td>
-            </tr>
+            </motion.tr>
           </tbody>
         </table>
       </div>
@@ -376,7 +424,7 @@ const onAdminPageChange = (page) => {
           @update:page="onAdminPageChange"
         />
       </div>
-    </div>
+    </motion.div>
 
     <EmptyState
       v-if="!store.loading && !store.error && !store.adminFiltered.length"

@@ -1,5 +1,7 @@
 <script setup>
 import { computed } from 'vue'
+import { motion } from 'motion-v'
+import AnimatedNumber from './AnimatedNumber.vue'
 
 const props = defineProps({
   label: { type: String, required: true },
@@ -41,8 +43,10 @@ const tone = computed(() => tones[props.tone] || tones.crimson)
 </script>
 
 <template>
-  <div
-    class="card group relative overflow-hidden p-5 transition-all duration-500 hover:-translate-y-1 hover:border-white/15"
+  <motion.div
+    class="card group relative overflow-hidden p-5 transition-colors duration-500 hover:border-white/15"
+    :while-hover="{ y: -6 }"
+    :transition="{ type: 'spring', stiffness: 300, damping: 22 }"
   >
     <div
       class="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full blur-2xl transition-opacity duration-500 group-hover:opacity-100"
@@ -57,7 +61,8 @@ const tone = computed(() => tones[props.tone] || tones.crimson)
           class="mt-2 truncate font-display text-2xl font-bold tracking-tight text-white sm:text-[26px]"
           :title="String(value)"
         >
-          {{ value }}
+          <AnimatedNumber v-if="typeof value === 'number'" :value="value" />
+          <template v-else>{{ value }}</template>
         </p>
         <p v-if="hint" class="mt-1.5 text-xs text-zinc-500">{{ hint }}</p>
       </div>
@@ -72,5 +77,5 @@ const tone = computed(() => tones[props.tone] || tones.crimson)
       class="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r opacity-70"
       :class="tone.accent"
     />
-  </div>
+  </motion.div>
 </template>
